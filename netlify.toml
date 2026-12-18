@@ -1,0 +1,124 @@
+# Netlify settings for brandmyhoreca.com
+# The repo is a flat static site: no build step, publish the repo root.
+
+[build]
+  publish = "."
+  command = ""
+
+# ---------------------------------------------------------------------------
+# Security headers (every page and file)
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # Report-only first: the browser logs anything that would be blocked, but blocks nothing.
+    # Once the console shows no violations for a couple of weeks, rename this header to
+    # Content-Security-Policy to enforce it.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' blob:; connect-src 'self' https://unpkg.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://docs.google.com; frame-src 'self' https://docs.google.com; frame-ancestors 'self'; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'"
+
+# ---------------------------------------------------------------------------
+# Caching
+# HTML always revalidates, so a new deploy shows immediately.
+# Images, video, PDFs and scripts are cached for a week and refreshed in the
+# background (most are also versioned with ?v=..., which busts the cache on change).
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/version.txt"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/app/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/app/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.jpeg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/support.js"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# ---------------------------------------------------------------------------
+# Redirects
+# ---------------------------------------------------------------------------
+
+# www -> root domain (one canonical address for Google)
+[[redirects]]
+  from = "https://www.brandmyhoreca.com/*"
+  to = "https://brandmyhoreca.com/:splat"
+  status = 301
+  force = true
+
+# Short, memorable URLs
+[[redirects]]
+  from = "/enquiry"
+  to = "/enquiry.html"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/enquiry.html"
+  status = 301
+
+[[redirects]]
+  from = "/quote"
+  to = "/enquiry.html"
+  status = 301
+
+# The ordering app under /app is a single-page app: send unknown /app/ paths
+# to its index.html (real files such as /app/assets/* are served first).
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
+
+# Anything else that doesn't exist gets 404.html automatically.
