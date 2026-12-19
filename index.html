@@ -241,7 +241,7 @@
         <div class="bmh-story-stats" style="display:flex; gap:32px;">
           <div>
             <div style="font-family:'Cormorant Garamond',serif; font-size:clamp(28px,8vw,38px); white-space:nowrap; font-weight:600; color:#0e2748; line-height:1;">2,000</div>
-            <div style="font-size:10px; letter-spacing:1.8px; text-transform:uppercase; color:#5f7686; margin-top:4px;">Minimum order, any product</div>
+            <div style="font-size:10px; letter-spacing:1.8px; text-transform:uppercase; color:#5f7686; margin-top:4px;">Pieces to start</div>
           </div>
           <div style="width:1px; background:#ddd6c6;"></div>
           <div>
@@ -299,7 +299,7 @@
           <div style="aspect-ratio:3/2; overflow:hidden; background:#f6f2ea; margin-bottom:10px;"><img loading="lazy" decoding="async" src="kit-full.webp?v=2026102604" alt="A sealed BrandMyHoReCa full cutlery kit" style="display:block; width:100%; height:100%; object-fit:contain;"></div>
           <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1; padding:0 26px;">1</span>
           <strong style="font-size:17px; font-weight:500; color:#0e2748; padding:0 26px;">Pick your products</strong>
-          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0; padding:0 26px;">Sachets, cutlery kits, water, wipes, straws or butter paper. Every product from just 2,000 pieces.</p>
+          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0; padding:0 26px;">Sachets, cutlery kits, water, wipes, straws or butter paper. Sachets and kits from just 2,000 pieces.</p>
         </div>
         <div style="background:#fff; padding:0 0 30px; display:flex; flex-direction:column; gap:12px;">
           <div style="aspect-ratio:3/2; overflow:hidden; background:#f6f2ea; margin-bottom:10px;"><img loading="lazy" decoding="async" src="prod-demerara.webp?v=2026102604" alt="Demerara sachets printed with the BrandMyHoReCa logo" style="display:block; width:100%; height:100%; object-fit:contain;"></div>
@@ -588,13 +588,13 @@ class Component extends DCLogic {
       { key:'chilli',    name:'Chilli Flakes',      img:'sachet-chilliflakes.webp?v=2026102604',   desc:'5g sachet.' },
       { key:'oregano',   name:'Oregano',            img:'sachet-oregano.webp?v=2026102604',        desc:'5g sachet.' },
       { key:'pizza',     name:'Pizza Seasoning',    img:'sachet-pizzaseasoning.webp?v=2026102604', desc:'5g sachet.' },
-      { key:'wipes',     name:'Wet Wipes',          img:'mk-wetwipes.webp?v=2026102604',           desc:'Single wipe in a printed sleeve. From 2,000 pcs.' },
-      { key:'straws',    name:'Compostable Straws', img:'prod-straws.webp?v=2026121902',           desc:'Paper-sleeved compostable straws. From 2,000 pcs.' },
+      { key:'wipes',     name:'Wet Wipes',          img:'mk-wetwipes.webp?v=2026102604',           desc:'Single wipe in a printed sleeve. From 5,000 pcs.' },
+      { key:'straws',    name:'Compostable Straws', img:'prod-straws.webp?v=2026121902',           desc:'Paper-sleeved compostable straws. From 5,000 pcs.' },
       { key:'freshener', name:'Mouth Freshener',    img:'sachet-mouthfreshener.webp?v=2026102604', desc:'After-meal mukhwas, pure veg.' },
       { key:'water',     name:'Branded Water',      img:'prod-water.webp?v=2026102604',            desc:'200 ml, 500 ml, 1 L. Custom sticker label.' },
       { key:'butter',    name:'Butter Paper',       img:'prod-butter-paper.webp?v=2026102604',     desc:'Food-grade printed wraps.' },
     ];
-    const FACTS = {"cutlery":[["Contents","Fork, spoon, knife, tissue, mouth freshener"],["Sleeve","211 × 70 or 158.7 × 60 mm"],["Material","Chromo or kraft poly"],["Minimum","2,000 pcs"]],"sugar":[["Fill","5g refined white sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Print","Edge to edge, both faces"],["Minimum","2,000 pcs"]],"demerara":[["Fill","5g raw cane sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Stock","Kraft or chromo"],["Minimum","2,000 pcs"]],"jaggery":[["Fill","5g jaggery powder"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Chai service, Indian menus"],["Minimum","2,000 pcs"]],"monkfruit":[["Fill","5g, zero calorie"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Cafés with health-led menus"],["Minimum","2,000 pcs"]],"salt":[["Fill","3g iodized salt"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"pepper":[["Fill","3g ground black pepper"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"chilli":[["Fill","5g chilli flakes"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"oregano":[["Fill","5g dried oregano"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"pizza":[["Fill","5g seasoning blend"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza delivery"],["Minimum","2,000 pcs"]],"wipes":[["Format","Single wipe, sealed sleeve"],["Finish","Pearl or matte film"],["Suits","Delivery, hotels, caterers"],["Minimum","2,000 pcs"]],"straws":[["Material","Compostable"],["Wrap","Printed paper sleeve"],["Diameter","6 mm"],["Minimum","2,000 pcs"]],"freshener":[["Fill","Saunf mukhwas, pure veg"],["Format","Stick sachet"],["Suits","Bill folders, delivery bags"],["Minimum","2,000 pcs"]],"water":[["Sizes","200 ml, 500 ml, 1 L"],["Branding","Custom sticker label"],["Suits","Tables, rooms, banquets"],["Minimum","On quote"]],"butter":[["Material","Food-grade butter paper"],["Print","Your pattern or logo"],["Suits","Burgers, wraps, bakery"],["Size","Custom, on quote"]]};
+    const FACTS = {"cutlery":[["Contents","Fork, spoon, knife, tissue, mouth freshener"],["Sleeve","211 × 70 or 158.7 × 60 mm"],["Material","Chromo or kraft poly"],["Minimum","2,000 pcs"]],"sugar":[["Fill","5g refined white sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Print","Edge to edge, both faces"],["Minimum","2,000 pcs"]],"demerara":[["Fill","5g raw cane sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Stock","Kraft or chromo"],["Minimum","2,000 pcs"]],"jaggery":[["Fill","5g jaggery powder"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Chai service, Indian menus"],["Minimum","2,000 pcs"]],"monkfruit":[["Fill","5g, zero calorie"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Cafés with health-led menus"],["Minimum","2,000 pcs"]],"salt":[["Fill","3g iodized salt"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"pepper":[["Fill","3g ground black pepper"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"chilli":[["Fill","5g chilli flakes"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"oregano":[["Fill","5g dried oregano"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"pizza":[["Fill","5g seasoning blend"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza delivery"],["Minimum","2,000 pcs"]],"wipes":[["Format","Single wipe, sealed sleeve"],["Finish","Pearl or matte film"],["Suits","Delivery, hotels, caterers"],["Minimum","5,000 pcs"]],"straws":[["Material","Compostable"],["Wrap","Printed paper sleeve"],["Diameter","6 mm"],["Minimum","5,000 pcs"]],"freshener":[["Fill","Saunf mukhwas, pure veg"],["Format","Stick sachet"],["Suits","Bill folders, delivery bags"],["Minimum","2,000 pcs"]],"water":[["Sizes","200 ml, 500 ml, 1 L"],["Branding","Custom sticker label"],["Suits","Tables, rooms, banquets"],["Minimum","On quote"]],"butter":[["Material","Food-grade butter paper"],["Print","Your pattern or logo"],["Suits","Burgers, wraps, bakery"],["Size","Custom, on quote"]]};
     const exKey = this.state.explorerKey;
     let exIdx = EXPLORE.findIndex((p) => p.key === exKey); if (exIdx < 0) exIdx = 0;
     const active = EXPLORE[exIdx];
@@ -610,15 +610,15 @@ class Component extends DCLogic {
           { name:'Spoon + fork kit', why:'Rice, noodles, fast food. Sleeve printed with your logo.', moq:'2,000', img:'kit-spoon-fork.webp?v=2026102604' },
           { name:'Salt & pepper sachets', why:'3g each, dropped in every bag.', moq:'2,000', img:'photo-pepper-wood.webp?v=2026102604' },
           { name:'Chilli flakes & oregano', why:'For pizza and pasta orders.', moq:'2,000', img:'photo-oregano-wood.webp?v=2026102604' },
-          { name:'Wet wipe', why:'Single sleeve, opened before the meal.', moq:'2,000', img:'mk-wetwipes.webp?v=2026102604' },
-          { name:'Compostable straws', why:'Paper-sleeved, for beverage add-ons.', moq:'2,000', img:'prod-straws.webp?v=2026121902' } ] },
+          { name:'Wet wipe', why:'Single sleeve, opened before the meal.', moq:'5,000', img:'mk-wetwipes.webp?v=2026102604' },
+          { name:'Compostable straws', why:'Paper-sleeved, for beverage add-ons.', moq:'5,000', img:'prod-straws.webp?v=2026121902' } ] },
       { key:'restaurant', label:'Restaurant', scenes:[ {img:'life-table-kit.webp?v=2026121903', pos:'center 60%', cap:'Table set before the food'}, {img:'story-water.webp?v=2026102604', pos:'center 30%', cap:'Branded water on the table'}, {img:'prod-demerara.webp?v=2026102604', pos:'center 45%', fit:'whole', cap:'Coffee service sachets'}, {img:'kit-knife-fork.webp?v=2026102604', pos:'center', fit:'contain', cap:'Knife + fork kit'} ], img:'life-table-kit.webp?v=2026121903', pos:'center 60%',
         note:'Water, sugar and a wrapped cutlery set: the three things on every table before the food.',
         items:[
           { name:'Branded water 500 ml', why:'Table standard. custom sticker label.', moq:'On quote', img:'prod-water.webp?v=2026102604' },
           { name:'Knife + fork kit', why:'With tissue. 200 × 70 mm sleeve.', moq:'2,000', img:'kit-knife-fork.webp?v=2026102604' },
           { name:'White sugar & demerara', why:'5g sachets for the coffee service.', moq:'2,000', img:'prod-demerara.webp?v=2026102604' },
-          { name:'Wet wipes', why:'Offered with the bill.', moq:'2,000', img:'life-wetwipes-hand.webp?v=2026121902' },
+          { name:'Wet wipes', why:'Offered with the bill.', moq:'5,000', img:'life-wetwipes-hand.webp?v=2026121902' },
           { name:'Butter paper', why:'Food-grade, printed, for baskets and wraps.', moq:'On quote', img:'prod-butter-paper.webp?v=2026102604' } ] },
       { key:'cafe', label:'Café', scenes:[ {img:'life-sugar-coffee.webp?v=2026121902', pos:'center', fit:'whole', cap:'Every cup leaves with a sachet'}, {img:'sachet-sugar.webp?v=2026102604', pos:'center', fit:'contain', cap:'White sugar, printed edge to edge'}, {img:'prod-demerara.webp?v=2026102604', pos:'center', fit:'whole', cap:'Demerara on kraft'}, {img:'kit-fork.webp?v=2026102604', pos:'center', fit:'contain', cap:'Fork + tissue for pastries'} ], img:'life-sugar-coffee.webp?v=2026121902', pos:'center',
         note:'Every cup goes out with a sachet. Right now it is probably blank.',
@@ -626,7 +626,7 @@ class Component extends DCLogic {
           { name:'White sugar', why:'5g, printed edge to edge.', moq:'2,000', img:'sachet-sugar.webp?v=2026102604' },
           { name:'Demerara', why:'Kraft or chromo poly.', moq:'2,000', img:'prod-demerara.webp?v=2026102604' },
           { name:'Jaggery & monk fruit', why:'For the health-forward menu.', moq:'2,000', img:'sachet-monkfruit.webp?v=2026102604' },
-          { name:'Compostable straws', why:'Cold brews and shakes.', moq:'2,000', img:'prod-straws.webp?v=2026121902' },
+          { name:'Compostable straws', why:'Cold brews and shakes.', moq:'5,000', img:'prod-straws.webp?v=2026121902' },
           { name:'Fork + tissue kit', why:'Cakes and pastries to go.', moq:'2,000', img:'kit-fork.webp?v=2026102604' } ] },
       { key:'hotel', label:'Hotel', scenes:[ {img:'life-hotel-amenity.webp?v=2026121902', pos:'center', fit:'whole', cap:'In-room amenity kit with your name'}, {img:'story-water.webp?v=2026102604', pos:'center 30%', cap:'Room and banquet water'}, {img:'life-sugar-plate.webp?v=2026102604', pos:'center', fit:'whole', cap:'In-room tea tray'}, {img:'kit-full.webp?v=2026102604', pos:'center', fit:'contain', cap:'Full kit for room service'}, {img:'mk-wetwipes.webp?v=2026102604', pos:'center', cap:'Arrival wipes'} ], img:'story-water.webp?v=2026102604', pos:'center 30%',
         note:'From the room tray to the banquet table, one consistent identity.',
@@ -634,7 +634,7 @@ class Component extends DCLogic {
           { name:'Branded water 200 ml & 1 L', why:'Rooms, meetings, minibar.', moq:'On quote', img:'prod-water.webp?v=2026102604' },
           { name:'Full cutlery kit', why:'Room service and IRD. Knife, fork, spoon, tissue, salt, pepper.', moq:'2,000', img:'kit-full.webp?v=2026102604' },
           { name:'Sugar sachets', why:'In-room tea and coffee trays.', moq:'2,000', img:'life-sugar-plate.webp?v=2026102604' },
-          { name:'Wet wipes', why:'Arrival, spa, poolside.', moq:'2,000', img:'mk-wetwipes.webp?v=2026102604' },
+          { name:'Wet wipes', why:'Arrival, spa, poolside.', moq:'5,000', img:'mk-wetwipes.webp?v=2026102604' },
           { name:'Butter paper', why:'Bakery and breakfast service.', moq:'On quote', img:'prod-butter-paper.webp?v=2026102604' } ] },
       { key:'caterer', label:'Caterer', scenes:[ {img:'banner-flatlay.webp?v=2026102604', pos:'center', fit:'whole', cap:'Hundreds of covers, one look'}, {img:'kit-full.webp?v=2026102604', pos:'center', fit:'contain', cap:'Sealed full kit'}, {img:'prod-water.webp?v=2026102604', pos:'center', fit:'whole', cap:'200 ml per cover'}, {img:'sachet-mouthfreshener.webp?v=2026102604', pos:'center', cap:'Mouth freshener at the exit'} ], img:'kit-full.webp?v=2026102604', pos:'center',
         note:'Hundreds of covers, one look. Sealed kits move faster on the line and read as hygienic.',
@@ -643,14 +643,14 @@ class Component extends DCLogic {
           { name:'Spoon + tissue kit', why:'Compact, for boxed and plated meals.', moq:'2,000', img:'kit-spoon-tissue.webp?v=2026102604' },
           { name:'Branded water 200 ml', why:'One per cover.', moq:'On quote', img:'prod-water.webp?v=2026102604' },
           { name:'Mouth freshener', why:'Handed out at the exit.', moq:'2,000', img:'sachet-mouthfreshener.webp?v=2026102604' },
-          { name:'Wet wipes', why:'Before and after the meal.', moq:'2,000', img:'life-wetwipes-hand.webp?v=2026121902' } ] },
+          { name:'Wet wipes', why:'Before and after the meal.', moq:'5,000', img:'life-wetwipes-hand.webp?v=2026121902' } ] },
       { key:'travel', label:'Airline & corporate', scenes:[ {img:'kit-spoon-tissue.webp?v=2026102604', pos:'center', fit:'contain', cap:'Compact spoon + tissue kit'}, {img:'kit-full.webp?v=2026102604', pos:'center', fit:'contain', cap:'Hot meal kit'}, {img:'prod-water.webp?v=2026102604', pos:'center', fit:'whole', cap:'Tray-sized water'}, {img:'life-wetwipes-hand.webp?v=2026121902', pos:'center 70%', cap:'Pre-meal refresh'} ], img:'kit-spoon-tissue.webp?v=2026102604', pos:'center', fit:'contain',
         note:'Light, compact and individually sealed for tray service and meal boxes.',
         items:[
           { name:'Spoon + tissue kit', why:'180 × 60 mm. Salt and pepper optional.', moq:'2,000', img:'kit-spoon-tissue.webp?v=2026102604' },
           { name:'Full cutlery kit', why:'For hot meal service.', moq:'2,000', img:'kit-full.webp?v=2026102604' },
           { name:'Branded water 200 ml', why:'Tray-sized.', moq:'On quote', img:'prod-water.webp?v=2026102604' },
-          { name:'Wet wipes', why:'Pre-meal refresh.', moq:'2,000', img:'mk-wetwipes.webp?v=2026102604' },
+          { name:'Wet wipes', why:'Pre-meal refresh.', moq:'5,000', img:'mk-wetwipes.webp?v=2026102604' },
           { name:'Mouth freshener', why:'End of service.', moq:'2,000', img:'sachet-mouthfreshener.webp?v=2026102604' } ] },
     ];
     const vKey = this.state.venue;
