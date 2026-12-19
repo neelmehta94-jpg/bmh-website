@@ -87,7 +87,7 @@
     .bmh-trip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .bmh-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .bmh-range { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
-    .bmh-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .bmh-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .bmh-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
     .bmh-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
     @media (max-width: 520px) { .bmh-data { grid-template-columns: 1fr !important; } .pg { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
@@ -124,9 +124,10 @@
       .bmh-try { grid-template-columns: 1fr !important; gap: 28px !important; }
       .bmh-contact { grid-template-columns: 1fr; gap: 40px !important; padding-top: 56px !important; padding-bottom: 56px !important; }
       .bmh-pad { padding-left: 20px !important; padding-right: 20px !important; }
+      section.bmh-pad { padding-top: 44px !important; padding-bottom: 44px !important; }
       .bmh-tall { min-height: 60vh !important; }
       h1:not(.bmh-h1), .bmh-hero-h { font-size: 40px !important; }
-      .bmh-pantry { grid-template-columns: 1fr !important; gap: 44px !important; }
+      .bmh-pantry { grid-template-columns: 1fr !important; gap: 32px !important; }
       #top { min-height: 0 !important; justify-content: flex-start !important; }
       .bmh-how > div { display: grid !important; grid-template-columns: 40% minmax(0,1fr); grid-template-rows: auto auto 1fr; column-gap: 0; row-gap: 6px !important; padding: 0 !important; align-content: start; }
       .bmh-how > div > div:first-child { grid-row: 1 / span 3; margin: 0 !important; aspect-ratio: auto !important; height: 100%; min-height: 130px; }
@@ -139,7 +140,7 @@
       #story .bmh-row { grid-template-columns: 1fr !important; }
       #story .bmh-story-photo { min-height: 0 !important; }
       #story .bmh-story-photo > div:first-child { min-height: 300px !important; }
-      #pantry { padding-top: 60px !important; padding-bottom: 64px !important; }
+      #pantry { padding-top: 44px !important; padding-bottom: 48px !important; }
       .bmh-pantry-vid { outline-offset: 8px !important; }
       h2 { font-size: 34px !important; }
     }
@@ -262,7 +263,7 @@
   </section>
 
   <!-- PREMIUM PANTRY -->
-  <section id="pantry" class="bmh-pad rv" style="background:#091d38; padding:88px 28px; overflow:hidden; position:relative;">
+  <section id="pantry" class="bmh-pad rv" style="background:#091d38; padding:64px 28px; overflow:hidden; position:relative;">
     <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 72% 50%, rgba(189,154,99,0.16) 0%, rgba(9,29,56,0) 62%); pointer-events:none;"></div>
     <div class="bmh-pantry" style="position:relative; max-width:1400px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:72px; align-items:center;">
       <div style="max-width:540px;">
@@ -332,7 +333,7 @@
           <span style="font-size:13px; color:#7a8794;">Upload your logo, pick colours, all products</span>
         </div>
       </div>
-      <div style="position:relative; width:100%; max-width:560px; justify-self:center; aspect-ratio:1; background:#ece6da; overflow:hidden; container-type:inline-size; box-shadow:0 24px 60px rgba(9,29,56,.16);">
+      <div style="position:relative; width:100%; max-width:480px; justify-self:center; aspect-ratio:1; background:#ece6da; overflow:hidden; container-type:inline-size; box-shadow:0 24px 60px rgba(9,29,56,.16);">
         <div style="{{ tryImgStyle }}"></div>
         <div style="{{ tryAreaStyle }}">
           <div style="{{ tryNameStyle }}">{{ tryShown }}</div>
