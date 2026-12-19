@@ -344,8 +344,11 @@
 
   <section id="range" class="bmh-pad" style="background:#091d38; padding:56px 28px;">
     <div class="rv" style="max-width:1600px; margin:0 auto 28px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
-      <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px,3vw,44px); font-weight:500; color:#f3efe6; margin:0; line-height:1.1;">The range, item by item</h2>
-      <span style="font-size:13px; color:rgba(243,239,230,0.6);">Tap any product for specs and minimums</span>
+      <div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:#bd9a63; margin-bottom:10px;">The Signature Collection</div>
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px,3vw,44px); font-weight:500; color:#f3efe6; margin:0; line-height:1.1;">Every piece, made to carry <em style="color:#bd9a63;">your</em> name.</h2>
+      </div>
+      <span style="font-size:13px; color:rgba(243,239,230,0.6); max-width:360px; line-height:1.6;">22 essentials across six collections, from the sugar bar to the guest suite. Tap a piece to see it come alive.</span>
     </div>
     <div class="bmh-range rv" style="max-width:1600px; margin:0 auto;">
       <div style="position:relative; min-height:480px; background:#0e2748; overflow:hidden;">
@@ -354,6 +357,7 @@
       </div>
       <div style="display:flex; flex-direction:column; gap:22px;">
         <div>
+          <div style="font-size:10.5px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#bd9a63; margin-bottom:10px;">{{ explorer.activeCat }}</div>
           <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:40px; font-weight:500; color:#f3efe6; margin:0 0 8px; line-height:1.05;">{{ explorer.activeName }}</h2>
           <p style="font-size:15px; line-height:1.65; color:rgba(243,239,230,0.75); margin:0; max-width:420px;">{{ explorer.activeDesc }}</p>
         </div>
@@ -578,23 +582,30 @@ class Component extends DCLogic {
       window.location.href = DRAFT('Quotation request: ' + productName, [productName], []);
     };
     const EXPLORE = [
-      { key:'cutlery',   name:'Cutlery Kit',        img:'mk-cutlery.webp?v=2026102604',            desc:'Fork, spoon, knife, tissue and mouth freshener in one printed sleeve. From 2,000 pcs.' },
-      { key:'sugar',     name:'White Sugar',        img:'sachet-sugar.webp?v=2026102604',          desc:'50 × 50 mm sachet (25 × 100 mm tube), 5g fill.' },
-      { key:'demerara',  name:'Demerara',           img:'prod-demerara.webp?v=2026102604',   desc:'Raw cane sugar, 5g.' },
-      { key:'jaggery',   name:'Jaggery Powder',     img:'sachet-jaggery.webp?v=2026102604',        desc:'Jaggery powder, 5g.' },
-      { key:'monkfruit', name:'Monk Fruit',         img:'sachet-monkfruit.webp?v=2026102604',      desc:'Zero-calorie sweetener, 5g.' },
-      { key:'salt',      name:'Iodized Salt',       img:'sachet-salt.webp?v=2026102604',           desc:'3g stick.' },
-      { key:'pepper',    name:'Black Pepper',       img:'sachet-blackpepper.webp?v=2026102604',    desc:'Ground black pepper, 3g stick.' },
-      { key:'chilli',    name:'Chilli Flakes',      img:'sachet-chilliflakes.webp?v=2026102604',   desc:'5g sachet.' },
-      { key:'oregano',   name:'Oregano',            img:'sachet-oregano.webp?v=2026102604',        desc:'5g sachet.' },
-      { key:'pizza',     name:'Pizza Seasoning',    img:'sachet-pizzaseasoning.webp?v=2026102604', desc:'5g sachet.' },
-      { key:'wipes',     name:'Wet Wipes',          img:'mk-wetwipes.webp?v=2026102604',           desc:'Single wipe in a printed sleeve. From 5,000 pcs.' },
-      { key:'straws',    name:'Compostable Straws', img:'prod-straws.webp?v=2026121902',           desc:'Paper-sleeved compostable straws. From 5,000 pcs.' },
-      { key:'freshener', name:'Mouth Freshener',    img:'sachet-mouthfreshener.webp?v=2026102604', desc:'After-meal mukhwas, pure veg.' },
-      { key:'water',     name:'Branded Water',      img:'prod-water.webp?v=2026102604',            desc:'200 ml, 500 ml, 1 L. Custom sticker label.' },
-      { key:'butter',    name:'Butter Paper',       img:'prod-butter-paper.webp?v=2026102604',     desc:'Food-grade printed wraps.' },
+      { cat:'The Table Set', key:'cutlery', name:'Signature Cutlery Kit', img:'mk-cutlery.webp?v=2026102604', desc:'Fork, spoon, knife, tissue and mouth freshener, sealed in one sleeve that wears your logo.' },
+      { cat:'The Table Set', key:'kitfull', name:'Grand Dining Kit', img:'kit-full.webp?v=2026102604', desc:'Knife, fork, spoon, tissue, salt and pepper. The complete table, in a single printed pouch.' },
+      { cat:'The Table Set', key:'kitknife', name:'Knife & Fork Kit', img:'kit-knife-fork.webp?v=2026102604', desc:'The classic pair with a tissue, for plated meals that travel.' },
+      { cat:'The Table Set', key:'kitspoonfork', name:'Spoon & Fork Kit', img:'kit-spoon-fork.webp?v=2026102604', desc:'Built for rice bowls, noodles and fast food. Your name on every sleeve.' },
+      { cat:'The Table Set', key:'kitspoon', name:'Spoon & Tissue Kit', img:'kit-spoon-tissue.webp?v=2026102604', desc:'Compact and light, made for trays, meal boxes and flights.' },
+      { cat:'The Table Set', key:'kitfork', name:'Fork & Tissue Kit', img:'kit-fork.webp?v=2026102604', desc:'For salads, pastas and the slice of cake that goes home.' },
+      { cat:'The Sugar Bar', key:'sugar', name:'White Sugar', img:'sachet-sugar.webp?v=2026102604', desc:'The sachet beside every cup, printed edge to edge. 5g.' },
+      { cat:'The Sugar Bar', key:'demerara', name:'Demerara', img:'prod-demerara.webp?v=2026102604', desc:'Golden raw cane sugar in kraft or chromo. 5g.' },
+      { cat:'The Sugar Bar', key:'jaggery', name:'Jaggery Powder', img:'sachet-jaggery.webp?v=2026102604', desc:'Earthy, honest sweetness for the chai service. 5g.' },
+      { cat:'The Sugar Bar', key:'monkfruit', name:'Monk Fruit', img:'sachet-monkfruit.webp?v=2026102604', desc:'Zero-calorie sweetness for the health-led menu. 5g.' },
+      { cat:'The Spice Pantry', key:'salt', name:'Iodized Salt', img:'sachet-salt.webp?v=2026102604', desc:'A clean 3g stick, dropped into every bag.' },
+      { cat:'The Spice Pantry', key:'pepper', name:'Black Pepper', img:'sachet-blackpepper.webp?v=2026102604', desc:'Freshly ground, 3g stick.' },
+      { cat:'The Spice Pantry', key:'chilli', name:'Chilli Flakes', img:'sachet-chilliflakes.webp?v=2026102604', desc:'The red spark every pizza box needs. 5g.' },
+      { cat:'The Spice Pantry', key:'oregano', name:'Oregano', img:'sachet-oregano.webp?v=2026102604', desc:'Mediterranean warmth in a 5g sachet.' },
+      { cat:'The Spice Pantry', key:'pizza', name:'Pizza Seasoning', img:'sachet-pizzaseasoning.webp?v=2026102604', desc:'A house blend for pizza and pasta delivery. 5g.' },
+      { cat:'The Spice Pantry', key:'freshener', name:'Mouth Freshener', img:'sachet-mouthfreshener.webp?v=2026102604', desc:'After-meal mukhwas, pure veg. The last taste of your venue.' },
+      { cat:'Refresh & Care', key:'wipes', name:'Wet Wipes', img:'mk-wetwipes.webp?v=2026102604', desc:'A cool, single-wipe sleeve guests reach for twice. From 5,000 pcs.' },
+      { cat:'Refresh & Care', key:'amenity', name:'Hotel Amenity Kit', img:'life-hotel-amenity.webp?v=2026121902', desc:'Dental, vanity, shaving and bath essentials in your colours, for the guest suite.' },
+      { cat:'Water & Sip', key:'water', name:'Branded Water', img:'prod-water.webp?v=2026102604', desc:'200 ml, 500 ml and 1 L bottles with your custom label.' },
+      { cat:'Water & Sip', key:'straws', name:'Compostable Straws', img:'prod-straws.webp?v=2026121902', desc:'Paper-sleeved and planet-kind. From 5,000 pcs.' },
+      { cat:'Wrap & Serve', key:'takeaway', name:'Takeaway Set', img:'life-burger-tray.webp?v=2026121902', desc:'Burger wraps, cold cups and napkins, all wearing your name.' },
+      { cat:'Wrap & Serve', key:'butter', name:'Butter Paper', img:'prod-butter-paper.webp?v=2026102604', desc:'Food-grade printed wraps for baskets, bakes and breakfasts.' },
     ];
-    const FACTS = {"cutlery":[["Contents","Fork, spoon, knife, tissue, mouth freshener"],["Sleeve","211 × 70 or 158.7 × 60 mm"],["Material","Chromo or kraft poly"],["Minimum","2,000 pcs"]],"sugar":[["Fill","5g refined white sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Print","Edge to edge, both faces"],["Minimum","2,000 pcs"]],"demerara":[["Fill","5g raw cane sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Stock","Kraft or chromo"],["Minimum","2,000 pcs"]],"jaggery":[["Fill","5g jaggery powder"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Chai service, Indian menus"],["Minimum","2,000 pcs"]],"monkfruit":[["Fill","5g, zero calorie"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Cafés with health-led menus"],["Minimum","2,000 pcs"]],"salt":[["Fill","3g iodized salt"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"pepper":[["Fill","3g ground black pepper"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"chilli":[["Fill","5g chilli flakes"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"oregano":[["Fill","5g dried oregano"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"pizza":[["Fill","5g seasoning blend"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza delivery"],["Minimum","2,000 pcs"]],"wipes":[["Format","Single wipe, sealed sleeve"],["Finish","Pearl or matte film"],["Suits","Delivery, hotels, caterers"],["Minimum","5,000 pcs"]],"straws":[["Material","Compostable"],["Wrap","Printed paper sleeve"],["Diameter","6 mm"],["Minimum","5,000 pcs"]],"freshener":[["Fill","Saunf mukhwas, pure veg"],["Format","Stick sachet"],["Suits","Bill folders, delivery bags"],["Minimum","2,000 pcs"]],"water":[["Sizes","200 ml, 500 ml, 1 L"],["Branding","Custom sticker label"],["Suits","Tables, rooms, banquets"],["Minimum","On quote"]],"butter":[["Material","Food-grade butter paper"],["Print","Your pattern or logo"],["Suits","Burgers, wraps, bakery"],["Size","Custom, on quote"]]};
+    const FACTS = {"cutlery":[["Contents","Fork, spoon, knife, tissue, mouth freshener"],["Sleeve","211 × 70 or 158.7 × 60 mm"],["Material","Chromo or kraft poly"],["Minimum","2,000 pcs"]],"sugar":[["Fill","5g refined white sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Print","Edge to edge, both faces"],["Minimum","2,000 pcs"]],"demerara":[["Fill","5g raw cane sugar"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Stock","Kraft or chromo"],["Minimum","2,000 pcs"]],"jaggery":[["Fill","5g jaggery powder"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Chai service, Indian menus"],["Minimum","2,000 pcs"]],"monkfruit":[["Fill","5g, zero calorie"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Cafés with health-led menus"],["Minimum","2,000 pcs"]],"salt":[["Fill","3g iodized salt"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"pepper":[["Fill","3g ground black pepper"],["Format","Stick sachet"],["Suits","Delivery bags, room trays"],["Minimum","2,000 pcs"]],"chilli":[["Fill","5g chilli flakes"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"oregano":[["Fill","5g dried oregano"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza and pasta delivery"],["Minimum","2,000 pcs"]],"pizza":[["Fill","5g seasoning blend"],["Size","50 × 50 mm sachet (25 × 100 mm tube)"],["Suits","Pizza delivery"],["Minimum","2,000 pcs"]],"wipes":[["Format","Single wipe, sealed sleeve"],["Finish","Pearl or matte film"],["Suits","Delivery, hotels, caterers"],["Minimum","5,000 pcs"]],"straws":[["Material","Compostable"],["Wrap","Printed paper sleeve"],["Diameter","6 mm"],["Minimum","5,000 pcs"]],"freshener":[["Fill","Saunf mukhwas, pure veg"],["Format","Stick sachet"],["Suits","Bill folders, delivery bags"],["Minimum","2,000 pcs"]],"water":[["Sizes","200 ml, 500 ml, 1 L"],["Branding","Custom sticker label"],["Suits","Tables, rooms, banquets"],["Minimum","On quote"]],"butter":[["Material","Food-grade butter paper"],["Print","Your pattern or logo"],["Suits","Burgers, wraps, bakery"],["Size","Custom, on quote"]],"kitfull":[["Contents","Knife, fork, spoon, tissue, salt, pepper"],["Pouch","230 × 80 or 240 × 90 mm"],["Suits","Room service, catering, airlines"],["Minimum","2,000 pcs"]],"kitknife":[["Contents","Knife, fork, tissue"],["Pouch","200 × 70 or 220 × 80 mm"],["Suits","Restaurants, takeaway"],["Minimum","2,000 pcs"]],"kitspoonfork":[["Contents","Spoon, fork, tissue"],["Pouch","200 × 70 mm"],["Suits","Rice, noodles, fast food"],["Minimum","2,000 pcs"]],"kitspoon":[["Contents","Spoon, tissue, optional salt & pepper"],["Pouch","180 × 60 or 190 × 70 mm"],["Suits","Airlines, meal boxes"],["Minimum","2,000 pcs"]],"kitfork":[["Contents","Fork, tissue"],["Pouch","180 × 60 mm"],["Suits","Salads, pasta, cakes"],["Minimum","2,000 pcs"]],"amenity":[["Contents","Dental, vanity, shaving, bath salt and more"],["Finish","Custom box and sachets in your colours"],["Suits","Hotels, resorts, guest houses"],["Minimum","On quote"]],"takeaway":[["Includes","Burger wraps, cold cups, napkins"],["Print","All-over logo pattern"],["Suits","QSRs, cafés, cloud kitchens"],["Minimum","On quote"]]};
     const exKey = this.state.explorerKey;
     let exIdx = EXPLORE.findIndex((p) => p.key === exKey); if (exIdx < 0) exIdx = 0;
     const active = EXPLORE[exIdx];
@@ -706,7 +717,7 @@ class Component extends DCLogic {
       headerClass: this.state.scrolled ? 'hd-s' : '',
       nav: { how: as === 'how' ? 'nv-on' : '', story: as === 'story' ? 'nv-on' : '', venues: as === 'venues' ? 'nv-on' : '', range: as === 'range' ? 'nv-on' : '', contact: as === 'contact' ? 'nv-on' : '' },
       bannerWordEl, story, venue,
-      explorer: { stage, thumbs, activeName: active.name, activeDesc: active.desc, facts: (FACTS[active.key] || []).map((f) => ({ k: f[0], v: f[1] })), ctaLabel: 'Draft enquiry for ' + active.name, wa: DRAFT('Quotation request: ' + active.name, [active.name], []), counter: String(exIdx + 1).padStart(2, '0') + ' / ' + EXPLORE.length },
+      explorer: { stage, thumbs, activeCat: active.cat || '', activeName: active.name, activeDesc: active.desc, facts: (FACTS[active.key] || []).map((f) => ({ k: f[0], v: f[1] })), ctaLabel: 'Draft enquiry for ' + active.name, wa: DRAFT('Quotation request: ' + active.name, [active.name], []), counter: String(exIdx + 1).padStart(2, '0') + ' / ' + EXPLORE.length },
       email, emailHref: 'mailto:' + email,
       tryName: this.state.tryName, onTryName: (e) => this.setState({ tryName: e.target.value, tryAuto: false }),
       tryTabs: TRY.map((t, i) => ({ label: t.label, select: () => this.setState({ tryIdx: i, tryAuto: false }), style: 'padding:9px 14px; font-family:Jost,sans-serif; font-size:12.5px; cursor:pointer; min-height:40px; white-space:nowrap; border:1px solid ' + (i === tryIdx ? '#0e2748' : '#cfc6b2') + '; background:' + (i === tryIdx ? '#0e2748' : 'transparent') + '; color:' + (i === tryIdx ? '#f3efe6' : '#0e2748') + ';' })),
