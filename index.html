@@ -88,6 +88,17 @@
     .bmh-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .bmh-range { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
     .bmh-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .bmh-plan { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,0.75fr); gap: 36px; align-items: start; }
+    .bmh-plan-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; }
+    .bmh-plan-sum { position: sticky; top: 92px; }
+    .bmh-plan-range { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: #d9cfbd; border-radius: 2px; outline: none; }
+    .bmh-plan-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #0e2748; border: 3px solid #bd9a63; cursor: pointer; }
+    .bmh-plan-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #0e2748; border: 3px solid #bd9a63; cursor: pointer; }
+    .bmh-plan-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .bmh-plan-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(9,29,56,.10); }
+    @keyframes bmhPop { 0% { transform: scale(.96); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+    .bmh-journey-stage { aspect-ratio: 4/5; }
+    .bmh-journey { display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); gap: 64px; align-items: center; }
     .bmh-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
     .bmh-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
     @media (max-width: 520px) { .bmh-data { grid-template-columns: 1fr !important; } .pg { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
@@ -122,6 +133,12 @@
 
       .bmh-how { grid-template-columns: 1fr !important; }
       .bmh-try { grid-template-columns: 1fr !important; gap: 28px !important; }
+      .bmh-plan { grid-template-columns: 1fr; gap: 24px; }
+      .bmh-journey { grid-template-columns: 1fr; gap: 28px; }
+      .bmh-journey-stage { aspect-ratio: 1/1; }
+      #journey { padding-top: 44px !important; padding-bottom: 48px !important; }
+      .bmh-plan-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+      .bmh-plan-sum { position: static; }
       .bmh-contact { grid-template-columns: 1fr; gap: 40px !important; padding-top: 56px !important; padding-bottom: 56px !important; }
       .bmh-pad { padding-left: 20px !important; padding-right: 20px !important; }
       section.bmh-pad { padding-top: 44px !important; padding-bottom: 44px !important; }
@@ -319,27 +336,15 @@
   </section>
 
   <!-- MINI STUDIO -->
-  <section id="try" class="bmh-pad rv" style="background:#f3efe6; padding:56px 28px 64px;">
-    <div class="bmh-try" style="max-width:1600px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:center;">
-      <div style="display:flex; flex-direction:column; gap:20px;">
-        <div style="font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#bd9a63;">Try it</div>
-        <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px,3vw,44px); font-weight:500; color:#0e2748; margin:0; line-height:1.1;">Type your name. See it on the product.</h2>
-        <input value="{{ tryName }}" onChange="{{ onTryName }}" placeholder="Your venue name" maxlength="28" style="width:100%; max-width:380px; height:52px; padding:0 16px; border:1px solid #cfc6b2; background:#fff; font-family:'Jost',sans-serif; font-size:16px; color:#0e2748; outline:none; border-radius:0;">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <sc-for list="{{ tryTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
-        </div>
-        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
-          <a href="{{ tryStudioHref }}" style="display:inline-flex; align-items:center; gap:10px; background:#0e2748; color:#f3efe6; font-size:13px; font-weight:500; letter-spacing:0.06em; padding:15px 24px; text-decoration:none;" style-hover="background:#bd9a63; color:#091d38;">Open the full Studio</a>
-          <span style="font-size:13px; color:#7a8794;">Upload your logo, pick colours, all products</span>
-        </div>
-      </div>
-      <div style="position:relative; width:100%; max-width:480px; justify-self:center; aspect-ratio:1; background:#ece6da; overflow:hidden; container-type:inline-size; box-shadow:0 24px 60px rgba(9,29,56,.16);">
-        <div style="{{ tryImgStyle }}"></div>
-        <div style="{{ tryAreaStyle }}">
-          <div style="{{ tryNameStyle }}">{{ tryShown }}</div>
-          <div style="{{ trySubStyle }}">{{ trySub }}</div>
-        </div>
-      </div>
+  <section id="journey" class="bmh-pad rv" style="background:#091d38; padding:64px 28px;">
+    <div style="max-width:1400px; margin:0 auto;">
+      <sc-for list="{{ journeyEls }}" as="x" hint-placeholder-count="1">{{ x.el }}</sc-for>
+    </div>
+  </section>
+
+  <section id="plan" class="bmh-pad rv" style="background:#f3efe6; padding:56px 28px 64px;">
+    <div style="max-width:1600px; margin:0 auto;">
+      <sc-for list="{{ planEls }}" as="x" hint-placeholder-count="1">{{ x.el }}</sc-for>
     </div>
   </section>
 
@@ -488,7 +493,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { scrolled: false, activeSec: '', menuOpen: false, explorerKey: 'cutlery', scene: 0, removed: {}, storyIdx: 0, bannerIdx: 0, venue: 'cloud', tryName: '', tryIdx: 0, tryAuto: true };
+  state = { scrolled: false, activeSec: '', menuOpen: false, explorerKey: 'cutlery', scene: 0, removed: {}, storyIdx: 0, bannerIdx: 0, venue: 'cloud', tryName: '', tryIdx: 0, tryAuto: true, planVenue: 'cafe', planOrders: 120, planPick: null, journeyIdx: 0, journeyAuto: true };
   heroRef = React.createRef();
 
   copyText(text, key) {
@@ -513,11 +518,12 @@ class Component extends DCLogic {
   }
 
   startTry() { if (this._tryTimer) clearInterval(this._tryTimer); this._tryTimer = setInterval(() => { if (this.state.tryAuto) this.setState((st) => ({ tryIdx: (st.tryIdx + 1) % 4 })); }, 3800); }
+  startJourney() { if (this._jTimer) clearInterval(this._jTimer); this._jTimer = setInterval(() => { if (this.state.journeyAuto) this.setState((st) => ({ journeyIdx: (st.journeyIdx + 1) % 7 })); }, 3800); }
   startStory() { if (this._storyTimer) clearInterval(this._storyTimer); this._storyTimer = setInterval(() => this.setState((s) => ({ storyIdx: (s.storyIdx + 1) % 6 })), 4000); }
   componentDidUpdate() { if (!this._storyTimer) this.startStory(); }
-  componentWillUnmount() { clearInterval(this._storyTimer); clearInterval(this._bannerTimer); }
+  componentWillUnmount() { clearInterval(this._jTimer); clearInterval(this._storyTimer); clearInterval(this._bannerTimer); }
   componentDidMount() {
-    this.startStory(); this.startTry();
+    this.startStory(); this.startJourney();
     this._bannerTimer = setInterval(() => this.setState((s) => ({ bannerIdx: s.bannerIdx + 1 })), 2600);
     try { document.title = 'BrandMyHoReCa — Branded Essentials, App to Arrival'; } catch (e) {}
     const vo = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '200px 0px' }) : null;
@@ -711,6 +717,121 @@ class Component extends DCLogic {
       { label: 'Demerara', img: 'studio-sachet-kraft.webp?v=2026102604', a: { l: 36.5, t: 25.6, w: 27, h: 48, size: 5 }, sub: 'DEMERARA SUGAR' },
       { label: 'Wet wipe', img: 'studio-wipes.webp?v=2026102604', a: { l: 23.4, t: 34, w: 32.2, h: 30, size: 5.4 }, sub: 'WET WIPE' },
     ];
+
+    // ---- Plan your monthly stock ----
+    const h = React.createElement;
+    const PLAN_ITEMS = [
+      { k:'cutlery', name:'Cutlery kit', img:'mk-cutlery.webp?v=2026102604', moq:2000 },
+      { k:'sugar', name:'White sugar', img:'sachet-sugar.webp?v=2026102604', moq:2000 },
+      { k:'demerara', name:'Demerara', img:'sachet-demerara.webp?v=2026121902', moq:2000 },
+      { k:'salt', name:'Salt', img:'sachet-salt.webp?v=2026102604', moq:2000 },
+      { k:'pepper', name:'Black pepper', img:'sachet-blackpepper.webp?v=2026102604', moq:2000 },
+      { k:'chilli', name:'Chilli flakes', img:'sachet-chilliflakes.webp?v=2026102604', moq:2000 },
+      { k:'oregano', name:'Oregano', img:'sachet-oregano.webp?v=2026102604', moq:2000 },
+      { k:'freshener', name:'Mouth freshener', img:'sachet-mouthfreshener.webp?v=2026102604', moq:2000 },
+      { k:'wipes', name:'Wet wipe', img:'mk-wetwipes.webp?v=2026102604', moq:5000 },
+      { k:'straws', name:'Straw', img:'prod-straws.webp?v=2026121902', moq:5000 },
+      { k:'water', name:'Water bottle', img:'prod-water.webp?v=2026102604', moq:2000 },
+      { k:'butter', name:'Butter paper', img:'prod-butter-paper.webp?v=2026102604', moq:2000 },
+    ];
+    const PLAN_VENUES = [
+      { k:'cafe', label:'Café', unit:'cups served', pick:{ sugar:1, demerara:1, wipes:1, straws:1 } },
+      { k:'cloud', label:'Cloud kitchen', unit:'delivery orders', pick:{ cutlery:1, wipes:1, chilli:1, oregano:1, freshener:1 } },
+      { k:'restaurant', label:'Restaurant', unit:'covers', pick:{ wipes:1, freshener:1, water:1, salt:1, pepper:1 } },
+      { k:'qsr', label:'Burger & pizza', unit:'orders', pick:{ cutlery:1, chilli:1, oregano:1, wipes:1, butter:1 } },
+      { k:'hotel', label:'Hotel & banquet', unit:'guests', pick:{ water:1, sugar:1, demerara:1, wipes:1 } },
+    ];
+    const pv = PLAN_VENUES.find((v) => v.k === this.state.planVenue) || PLAN_VENUES[0];
+    const pick = this.state.planPick || pv.pick;
+    const orders = this.state.planOrders;
+    const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+    const chosen = PLAN_ITEMS.filter((it) => pick[it.k] > 0);
+    const perOrder = chosen.reduce((a, it) => a + pick[it.k], 0);
+    const monthOrders = orders * 30;
+    const moments = monthOrders * perOrder;
+    const setPick = (k, d) => { const cur = Object.assign({}, this.state.planPick || pv.pick); cur[k] = Math.max(0, Math.min(6, (cur[k] || 0) + d)); if (!cur[k]) delete cur[k]; this.setState({ planPick: cur }); };
+    const lab = (t, c) => h('div', { style:{ fontSize:'10.5px', fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color: c || '#bd9a63', marginBottom:'10px' } }, t);
+    const chip = (on) => ({ padding:'10px 16px', fontFamily:'Jost,sans-serif', fontSize:'13px', cursor:'pointer', border:'1px solid ' + (on ? '#0e2748' : '#cfc6b2'), background: on ? '#0e2748' : '#fff', color: on ? '#f3efe6' : '#0e2748', borderRadius:'2px' });
+    const stepBtn = (k, d, txt, nm) => h('button', { onClick:(e) => { e.stopPropagation(); setPick(k, d); }, 'aria-label': (d > 0 ? 'One more ' : 'One less ') + nm, style:{ width:'26px', height:'26px', border:'1px solid #cfc6b2', background:'#fff', color:'#0e2748', cursor:'pointer', fontSize:'15px', lineHeight:'1', padding:0 } }, txt);
+    const cards = PLAN_ITEMS.map((it) => {
+      const n = pick[it.k] || 0; const on = n > 0;
+      return h('div', { key: it.k, className:'bmh-plan-card', onClick:() => { if (!on) setPick(it.k, 1); }, role:'button', tabIndex:0, 'aria-pressed': on, 'aria-label': it.name, onKeyDown:(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPick(it.k, on ? -n : 1); } },
+        style:{ position:'relative', background:'#fff', border:'1.5px solid ' + (on ? '#bd9a63' : '#e6e0d2'), cursor: on ? 'default' : 'pointer', display:'flex', flexDirection:'column', opacity: on ? 1 : 0.8 } },
+        h('div', { style:{ position:'relative', aspectRatio:'1', background:'#fff' } },
+          h('img', { src: it.img, alt: it.name, loading:'lazy', decoding:'async', style:{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'contain', padding:'8%' } }),
+          on ? h('span', { style:{ position:'absolute', top:'6px', right:'6px', background:'#bd9a63', color:'#091d38', fontSize:'11px', fontWeight:600, padding:'3px 7px', borderRadius:'10px' } }, '\u2713') : null),
+        h('div', { style:{ padding:'8px 9px 9px', borderTop:'1px solid #f0ebe0' } },
+          h('div', { style:{ fontSize:'12.5px', fontWeight:500, color:'#0e2748', lineHeight:1.25 } }, it.name),
+          on ? h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', marginTop:'6px', gap:'4px' } },
+                 stepBtn(it.k, -1, '\u2212', it.name), h('span', { style:{ fontSize:'12px', color:'#42505c', textAlign:'center', whiteSpace:'nowrap' } }, n + ' \u00d7'), stepBtn(it.k, 1, '+', it.name))
+             : h('div', { style:{ marginTop:'6px', fontSize:'11.5px', color:'#9aa5ae', height:'26px', lineHeight:'26px' } }, '+ Add')));
+    });
+    const rows = chosen.map((it) => { const pm = monthOrders * pick[it.k]; const days = it.moq / (orders * pick[it.k]);
+      return h('div', { key: it.k, style:{ display:'grid', gridTemplateColumns:'minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)', gap:'8px', padding:'10px 0', borderTop:'1px solid rgba(243,239,230,0.12)', fontSize:'13px', color:'#f3efe6' } },
+        h('span', null, it.name), h('span', { style:{ textAlign:'right' } }, fmt(pm)), h('span', { style:{ textAlign:'right', color:'#bd9a63' } }, days >= 1 ? fmt(days) + (Math.round(days) === 1 ? ' day' : ' days') : 'under a day'));
+    });
+    const planList = chosen.map((it) => it.name + ': ' + fmt(monthOrders * pick[it.k]) + ' pcs per month (' + pick[it.k] + ' per order)');
+    const sendPlan = () => {
+      if (!chosen.length) return;
+      this.track('generate_lead', { method: 'email', source: 'stock_planner' });
+      this.logLead({ product: chosen.map((it) => it.name).join(', '), qty: fmt(monthOrders * perOrder) + ' pcs / month', message: '[source: stock planner] ' + pv.label + ', ' + orders + ' ' + pv.unit + ' per day' });
+      window.location.href = DRAFT('Monthly stock plan: ' + pv.label, planList, ['Venue type: ' + pv.label, 'Volume: about ' + orders + ' ' + pv.unit + ' per day (' + fmt(monthOrders) + ' per month)']);
+    };
+    const big = (n, t) => h('div', null, h('div', { key: String(n), style:{ fontFamily:"'Cormorant Garamond',Georgia,serif", fontSize:'clamp(34px,3.4vw,46px)', lineHeight:1, color:'#f3efe6', animation:'bmhPop .35s ease both' } }, n), h('div', { style:{ fontSize:'11px', letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(243,239,230,0.6)', marginTop:'8px' } }, t));
+    const planEl = h('div', { className:'bmh-plan' },
+      h('div', { style:{ display:'flex', flexDirection:'column', gap:'22px', minWidth:0 } },
+        h('div', null, lab('Plan your stock'),
+          h('h2', { style:{ fontFamily:"'Cormorant Garamond',Georgia,serif", fontSize:'clamp(30px,3vw,44px)', fontWeight:500, color:'#0e2748', margin:'0 0 10px', lineHeight:1.1 } }, 'How many times a month will guests ', h('em', { style:{ color:'#bd9a63' } }, 'hold your name'), '?'),
+          h('p', { style:{ fontSize:'15px', lineHeight:1.7, color:'#42505c', margin:0, maxWidth:'620px', fontWeight:300 } }, 'Set your daily volume and pick what goes out with every order. We do the maths: pieces per month, how long one print run lasts, and every moment your brand is in a guest\u2019s hand.')),
+        h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } }, PLAN_VENUES.map((v) => h('button', { key: v.k, onClick:() => this.setState({ planVenue: v.k, planPick: null }), style: chip(v.k === pv.k) }, v.label))),
+        h('div', { style:{ background:'#fff', border:'1px solid #e6e0d2', padding:'18px 20px' } },
+          h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:'12px', gap:'12px' } },
+            h('span', { style:{ fontSize:'13px', color:'#42505c' } }, 'About how many ' + pv.unit + ' a day?'),
+            h('span', { style:{ fontFamily:"'Cormorant Garamond',Georgia,serif", fontSize:'30px', color:'#0e2748', lineHeight:1 } }, fmt(orders))),
+          h('input', { type:'range', min:20, max:1500, step:10, value: orders, className:'bmh-plan-range', 'aria-label':'Orders per day', onChange:(e) => this.setState({ planOrders: +e.target.value }) })),
+        h('div', null, h('div', { style:{ display:'flex', justifyContent:'space-between', marginBottom:'10px', fontSize:'11px', letterSpacing:'1.2px', textTransform:'uppercase', color:'#7a8794' } }, h('span', null, 'Goes out with every order (tap to add)'), h('span', null, chosen.length + ' picked')),
+          h('div', { className:'bmh-plan-grid' }, cards))),
+      h('div', { className:'bmh-plan-sum', style:{ background:'#0e2748', color:'#f3efe6', padding:'28px 26px 26px', boxShadow:'0 24px 60px rgba(9,29,56,.18)', minWidth:0 } },
+        lab('Your month, ' + pv.label),
+        h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'18px', marginBottom:'22px' } }, big(fmt(moments), 'Brand moments a month'), big(perOrder, 'Touchpoints per order')),
+        chosen.length ? h('div', null,
+          h('div', { style:{ display:'grid', gridTemplateColumns:'minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)', gap:'8px', paddingBottom:'8px', fontSize:'10.5px', letterSpacing:'0.12em', textTransform:'uppercase', color:'rgba(243,239,230,0.55)' } }, h('span', null, 'Item'), h('span', { style:{ textAlign:'right' } }, 'Pcs / month'), h('span', { style:{ textAlign:'right' } }, 'One MOQ lasts')),
+          rows) : h('p', { style:{ fontSize:'14px', color:'rgba(243,239,230,0.7)' } }, 'Pick a product to see your numbers.'),
+        h('p', { style:{ fontSize:'12px', lineHeight:1.6, color:'rgba(243,239,230,0.55)', margin:'16px 0 20px' } }, 'Worked out on 30 days at your daily volume. Minimum order is 2,000 pieces per design (5,000 for wet wipes and straws).'),
+        h('button', { onClick: sendPlan, disabled: !chosen.length, style:{ width:'100%', background:'#bd9a63', color:'#091d38', border:'none', fontFamily:'Jost,sans-serif', fontSize:'14px', fontWeight:600, padding:'15px 20px', cursor: chosen.length ? 'pointer' : 'default', opacity: chosen.length ? 1 : 0.5 } }, 'Send this plan for a quote \u2192'),
+        h('a', { href:'ai-studio.html', style:{ display:'block', textAlign:'center', marginTop:'12px', fontSize:'13px', color:'#f3efe6', textDecoration:'underline', textUnderlineOffset:'4px' } }, 'See your name on these in the AI Studio')));
+
+    // ---- A guest's journey ----
+    const JOURNEY = [
+      { img:'life-table-kit.webp?v=2026121903', t:'The table is set', d:'Before the food arrives, your kit is already waiting at the place setting.' },
+      { img:'life-burger-tray.webp?v=2026121902', t:'The order arrives', d:'Wrapper, cup and napkin. The first thing they see is your name, not the food.' },
+      { img:'mk-cutlery.webp?v=2026102604', t:'The cutlery is unwrapped', d:'They tear open a sleeve that carries your logo, every single time.' },
+      { img:'life-wetwipes-hand.webp?v=2026121902', t:'Hands are refreshed', d:'A cool wipe before the meal. Small, personal and branded.' },
+      { img:'life-sugar-coffee.webp?v=2026121902', t:'The coffee is sweetened', d:'The sachet beside the cup gets held, torn and remembered.' },
+      { img:'story-water.webp?v=2026102604', t:'The water is poured', d:'Your label stays on the table for the whole meal.' },
+      { img:'sachet-mouthfreshener.webp?v=2026102604', t:'The last taste', d:'Mukhwas on the way out. The final moment of the visit is yours too.' },
+    ];
+    const jI = this.state.journeyIdx % JOURNEY.length;
+    const jGo = (i) => { this.setState({ journeyIdx: i, journeyAuto: false }); this.track('journey_step', { step: i + 1 }); };
+    const journeyEl = h('div', { className:'bmh-journey' },
+      h('div', { className:'bmh-journey-stage', style:{ position:'relative', background:'#0e2748', overflow:'hidden', boxShadow:'0 40px 90px rgba(0,0,0,.35)' } },
+        JOURNEY.map((s, i) => h('div', { key: s.img, 'aria-hidden': i !== jI, style:{ position:'absolute', inset:0, opacity: i === jI ? 1 : 0, transition:'opacity .8s ease' } },
+          h('img', { src: s.img, alt:'', loading:'lazy', decoding:'async', style:{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', filter:'blur(28px)', transform:'scale(1.15)', opacity:0.55 } }),
+          h('img', { src: s.img, alt: s.t, loading:'lazy', decoding:'async', style:{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'contain', transform: i === jI ? 'scale(1)' : 'scale(1.04)', transition:'transform 4s ease' } }))),
+        h('div', { style:{ position:'absolute', left:'16px', bottom:'14px', zIndex:3, background:'rgba(9,29,56,0.85)', color:'#f3efe6', fontSize:'12px', letterSpacing:'0.12em', textTransform:'uppercase', padding:'8px 12px' } }, 'Touchpoint ' + (jI + 1) + ' of ' + JOURNEY.length)),
+      h('div', { style:{ minWidth:0 } },
+        lab('A guest\u2019s journey'),
+        h('h2', { style:{ fontFamily:"'Cormorant Garamond',Georgia,serif", fontSize:'clamp(30px,3.2vw,48px)', fontWeight:500, color:'#f3efe6', margin:'0 0 12px', lineHeight:1.08 } }, 'One visit. ', h('em', { style:{ color:'#bd9a63' } }, 'Seven moments'), ' your name is in their hand.'),
+        h('p', { style:{ fontSize:'15px', lineHeight:1.7, color:'rgba(243,239,230,0.72)', margin:'0 0 26px', maxWidth:'540px', fontWeight:300 } }, 'Follow one guest from the table to the door. Every step is a piece you can brand.'),
+        h('ol', { style:{ listStyle:'none', margin:0, padding:0, position:'relative' } },
+          JOURNEY.map((s, i) => { const on = i === jI; const done = i < jI;
+            return h('li', { key: s.t, style:{ position:'relative', paddingLeft:'46px', paddingBottom: i === JOURNEY.length - 1 ? 0 : '6px' } },
+              i < JOURNEY.length - 1 ? h('span', { style:{ position:'absolute', left:'14px', top:'30px', bottom:'-2px', width:'2px', background: done ? '#bd9a63' : 'rgba(243,239,230,0.15)', transition:'background .6s' } }) : null,
+              h('button', { onClick:() => jGo(i), 'aria-current': on ? 'step' : undefined, style:{ display:'block', width:'100%', textAlign:'left', background:'none', border:'none', padding:'4px 0 10px', cursor:'pointer', fontFamily:'Jost,sans-serif' } },
+                h('span', { style:{ position:'absolute', left:0, top:'2px', width:'30px', height:'30px', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:600, border:'2px solid ' + (on || done ? '#bd9a63' : 'rgba(243,239,230,0.25)'), background: on ? '#bd9a63' : (done ? 'rgba(189,154,99,0.15)' : 'transparent'), color: on ? '#091d38' : '#f3efe6', transition:'all .4s', boxShadow: on ? '0 0 0 6px rgba(189,154,99,0.18)' : 'none' } }, i + 1),
+                h('span', { style:{ display:'block', fontSize:'16px', fontWeight:500, color: on ? '#f3efe6' : 'rgba(243,239,230,0.6)', lineHeight:1.4, paddingTop:'4px', transition:'color .4s' } }, s.t),
+                h('span', { style:{ display:'block', fontSize:'13.5px', lineHeight:1.6, color:'rgba(243,239,230,0.7)', maxHeight: on ? '80px' : 0, opacity: on ? 1 : 0, overflow:'hidden', transition:'max-height .5s ease, opacity .5s ease', marginTop: on ? '4px' : 0 } }, s.d))); })),
+        h('a', { href:'#plan', style:{ display:'inline-block', marginTop:'24px', fontSize:'13px', fontWeight:600, letterSpacing:'0.06em', color:'#091d38', background:'#bd9a63', padding:'14px 22px', textDecoration:'none' } }, 'Plan these for your venue \u2192')));
     const tryIdx = this.state.tryIdx % TRY.length; const tryP = TRY[tryIdx];
     const tryShown = (this.state.tryName || 'Your Venue').trim() || 'Your Venue';
     const as = this.state.activeSec;
@@ -720,6 +841,8 @@ class Component extends DCLogic {
       bannerWordEl, story, venue,
       explorer: { stage, thumbs, activeCat: active.cat || '', activeName: active.name, activeDesc: active.desc, facts: (FACTS[active.key] || []).map((f) => ({ k: f[0], v: f[1] })), ctaLabel: 'Draft enquiry for ' + active.name, wa: DRAFT('Quotation request: ' + active.name, [active.name], []), counter: String(exIdx + 1).padStart(2, '0') + ' / ' + EXPLORE.length },
       email, emailHref: 'mailto:' + email,
+      planEls: [{ el: planEl }],
+      journeyEls: [{ el: journeyEl }],
       tryName: this.state.tryName, onTryName: (e) => this.setState({ tryName: e.target.value, tryAuto: false }),
       tryTabs: TRY.map((t, i) => ({ label: t.label, select: () => this.setState({ tryIdx: i, tryAuto: false }), style: 'padding:9px 14px; font-family:Jost,sans-serif; font-size:12.5px; cursor:pointer; min-height:40px; white-space:nowrap; border:1px solid ' + (i === tryIdx ? '#0e2748' : '#cfc6b2') + '; background:' + (i === tryIdx ? '#0e2748' : 'transparent') + '; color:' + (i === tryIdx ? '#f3efe6' : '#0e2748') + ';' })),
       tryStudioHref: 'ai-studio.html' + (this.state.tryName ? '#name=' + encodeURIComponent(this.state.tryName) : ''),
