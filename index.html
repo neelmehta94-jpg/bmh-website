@@ -127,6 +127,15 @@
       .bmh-tall { min-height: 60vh !important; }
       h1:not(.bmh-h1), .bmh-hero-h { font-size: 40px !important; }
       .bmh-pantry { grid-template-columns: 1fr !important; gap: 44px !important; }
+      #top { min-height: 0 !important; justify-content: flex-start !important; }
+      .bmh-how > div { display: grid !important; grid-template-columns: 40% minmax(0,1fr); grid-template-rows: auto auto 1fr; column-gap: 0; row-gap: 6px !important; padding: 0 !important; align-content: start; }
+      .bmh-how > div > div:first-child { grid-row: 1 / span 3; margin: 0 !important; aspect-ratio: auto !important; height: 100%; min-height: 130px; }
+      .bmh-how > div > span { font-size: 30px !important; padding: 16px 16px 0 !important; }
+      .bmh-how > div > strong, .bmh-how > div > p { padding: 0 16px !important; }
+      .bmh-how > div > p { padding-bottom: 16px !important; font-size: 13px !important; }
+      #top .bmh-hero-img { position: relative !important; inset: auto !important; height: auto !important; aspect-ratio: 2/1; object-fit: contain !important; }
+      #top .bmh-hero-grad { background: linear-gradient(180deg, rgba(9,29,56,0) 0, rgba(9,29,56,0) 50vw, #091d38 50vw) !important; }
+      #top > div[style*="height:220px"], #top > div[style*="height:180px"] { display: none !important; }
       #story .bmh-row { grid-template-columns: 1fr !important; }
       #story .bmh-story-photo { min-height: 0 !important; }
       #story .bmh-story-photo > div:first-child { min-height: 300px !important; }
@@ -162,10 +171,10 @@
   </header>
 
   <!-- HERO -->
-  <section id="top" style="position:relative; background:#091d38; overflow:hidden; min-height:72vh; display:flex; flex-direction:column; justify-content:center;">
+  <section id="top" style="position:relative; background:#091d38; overflow:hidden; min-height:max(72vh, 50vw); display:flex; flex-direction:column; justify-content:center;">
 
     <!-- Full-bleed flatlay — anchored right so products are never cropped -->
-    <img fetchpriority="high" src="banner-flatlay.webp?v=2026102604" alt="BMH branded essentials — the full pantry range" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:100% 45%; ">
+    <img class="bmh-hero-img" fetchpriority="high" src="banner-flatlay.webp?v=2026102604" alt="BMH branded essentials — the full pantry range" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:100% 45%; ">
 
     <!-- Cinematic gradient — dark on left for text, clears on right for products -->
     <div class="bmh-hero-grad" style="position:absolute; inset:0; background:linear-gradient(105deg, rgba(9,29,56,0.96) 0%, rgba(9,29,56,0.74) 30%, rgba(9,29,56,0.26) 60%, rgba(9,29,56,0) 100%);"></div>
@@ -207,10 +216,10 @@
   <section id="story" class="rv" style="background:#f3efe6; overflow:hidden;">
     <div class="bmh-row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);">
       <div class="bmh-story-photo" style="position:relative; overflow:hidden; min-height:520px; background:#0e2748; align-self:stretch; display:flex; flex-direction:column;">
-        <div style="position:relative; flex:1; min-height:360px; overflow:hidden; background:#091d38;">
-          <img loading="lazy" decoding="async" src="pulse-cafe.webp?v=2026121901" alt="A café counter set with BrandMyHoReCa branded sachets, cups, bags and napkins" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%;">
+        <div style="position:relative; flex:none; overflow:hidden; background:#091d38;">
+          <img loading="lazy" decoding="async" src="pulse-cafe.webp?v=2026121901" alt="A café counter set with BrandMyHoReCa branded sachets, cups, bags and napkins" style="display:block; width:100%; height:auto; aspect-ratio:1184/864;">
         </div>
-        <div style="position:relative; padding:32px 48px 36px; background:#0e2748;">
+        <div style="position:relative; flex:1; display:flex; flex-direction:column; justify-content:center; padding:32px 48px 36px; background:#0e2748;">
           <div style="width:32px; height:2px; background:#bd9a63; margin-bottom:18px;"></div>
           <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; font-weight:500; font-style:italic; color:#f3efe6; line-height:1.45; margin:0 0 18px;">Every touchpoint that leaves your venue is your brand in someone's hand.</p>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
@@ -286,20 +295,23 @@
         <span style="font-size:13px; color:#7a8794;">No design team needed</span>
       </div>
       <div class="bmh-how rv-stagger" style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:#e6e0d2; border:1px solid #e6e0d2;">
-        <div style="background:#fff; padding:28px 26px 30px; display:flex; flex-direction:column; gap:12px;">
-          <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1;">1</span>
-          <strong style="font-size:17px; font-weight:500; color:#0e2748;">Pick your products</strong>
-          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0;">Sachets, cutlery kits, water, wipes, straws or butter paper. Minimums from 1,000 pieces.</p>
+        <div style="background:#fff; padding:0 0 30px; display:flex; flex-direction:column; gap:12px;">
+          <div style="aspect-ratio:3/2; overflow:hidden; background:#f6f2ea; margin-bottom:10px;"><img loading="lazy" decoding="async" src="kit-full.webp?v=2026102604" alt="A sealed BrandMyHoReCa full cutlery kit" style="display:block; width:100%; height:100%; object-fit:contain;"></div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1; padding:0 26px;">1</span>
+          <strong style="font-size:17px; font-weight:500; color:#0e2748; padding:0 26px;">Pick your products</strong>
+          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0; padding:0 26px;">Sachets, cutlery kits, water, wipes, straws or butter paper. Minimums from 1,000 pieces.</p>
         </div>
-        <div style="background:#fff; padding:28px 26px 30px; display:flex; flex-direction:column; gap:12px;">
-          <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1;">2</span>
-          <strong style="font-size:17px; font-weight:500; color:#0e2748;">See your brand on them</strong>
-          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0;">Type your name or drop your logo in the Studio. The mockup is instant, and our team sends a print-ready proof within 48 hours.</p>
+        <div style="background:#fff; padding:0 0 30px; display:flex; flex-direction:column; gap:12px;">
+          <div style="aspect-ratio:3/2; overflow:hidden; background:#f6f2ea; margin-bottom:10px;"><img loading="lazy" decoding="async" src="prod-demerara.webp?v=2026102604" alt="Demerara sachets printed with the BrandMyHoReCa logo" style="display:block; width:100%; height:100%; object-fit:contain;"></div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1; padding:0 26px;">2</span>
+          <strong style="font-size:17px; font-weight:500; color:#0e2748; padding:0 26px;">See your brand on them</strong>
+          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0; padding:0 26px;">Type your name or drop your logo in the Studio. The mockup is instant, and our team sends a print-ready proof within 48 hours.</p>
         </div>
-        <div style="background:#fff; padding:28px 26px 30px; display:flex; flex-direction:column; gap:12px;">
-          <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1;">3</span>
-          <strong style="font-size:17px; font-weight:500; color:#0e2748;">Approve and receive</strong>
-          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0;">Send an enquiry. We quote, print in Ahmedabad and deliver across India.</p>
+        <div style="background:#fff; padding:0 0 30px; display:flex; flex-direction:column; gap:12px;">
+          <div style="aspect-ratio:3/2; overflow:hidden; background:#f6f2ea; margin-bottom:10px;"><img loading="lazy" decoding="async" src="prod-water.webp?v=2026102604" alt="Custom-label BrandMyHoReCa water bottles" style="display:block; width:100%; height:100%; object-fit:contain;"></div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:500; color:#bd9a63; line-height:1; padding:0 26px;">3</span>
+          <strong style="font-size:17px; font-weight:500; color:#0e2748; padding:0 26px;">Approve and receive</strong>
+          <p style="font-size:14px; line-height:1.65; color:#4a5a68; margin:0; padding:0 26px;">Send an enquiry. We quote, print in Ahmedabad and deliver across India.</p>
         </div>
       </div>
     </div>
@@ -421,7 +433,7 @@
   <!-- CONTACT — video + details -->
   <section id="contact" class="bmh-contact bmh-pad rv" style="background:#f3efe6; padding:56px 28px 64px; max-width:1600px; margin:0 auto; gap:48px; align-items:center;">
     <div style="position:relative; display:flex; justify-content:center; align-items:center;">
-      <img loading="lazy" decoding="async" src="life-table-kit.webp?v=2026102604" alt="Branded cutlery kit and sachets laid on a restaurant table" style="width:100%; max-width:600px; aspect-ratio:4/3; object-fit:cover; object-position:center 70%; display:block; box-shadow:0 24px 60px rgba(9,29,56,.22);">
+      <img loading="lazy" decoding="async" src="life-table-kit.webp?v=2026102604" alt="Branded cutlery kit and sachets laid on a restaurant table" style="width:100%; max-width:440px; aspect-ratio:896/1200; object-fit:contain; display:block; box-shadow:0 24px 60px rgba(9,29,56,.22);">
     </div>
     <div style="display:flex; flex-direction:column; justify-content:center; gap:28px; max-width:560px;">
       <div style="font-size:11px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:#9a7b4c;">Start a project</div>
@@ -646,7 +658,7 @@ class Component extends DCLogic {
     const venue = {
       tabs: VENUES.map((v) => ({ label: v.label, select: () => { this.track('venue_select', { venue: v.key }); this.setState({ venue: v.key, scene: 0 }); },
         style: 'font-family:Jost,sans-serif; font-size:13px; padding:11px 18px; white-space:nowrap; cursor:pointer; border-radius:2px; border:1px solid ' + (v.key === vKey ? '#0e2748' : '#d9d2c3') + '; background:' + (v.key === vKey ? '#0e2748' : 'transparent') + '; color:' + (v.key === vKey ? '#f3efe6' : '#0e2748') + ';' })),
-      scenes: vAct.scenes.map((s, i) => ({ el: React.createElement('img', { key: vKey + i, src: s.img, alt: s.cap, loading: 'lazy', style: { position:'absolute', inset:0, width:'100%', height:'100%', objectFit: s.fit === 'whole' ? 'contain' : (s.fit || 'cover'), objectPosition: s.pos || 'center', padding: s.fit === 'contain' ? '4%' : 0, background: s.fit === 'whole' ? '#0e2748' : '#f6f2ea', opacity: i === sIdx ? 1 : 0, transform: i === sIdx ? 'scale(1)' : 'scale(1.04)', transition:'opacity .7s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1)' } }) })),
+      scenes: vAct.scenes.map((s, i) => ({ el: React.createElement('img', { key: vKey + i, src: s.img, alt: s.cap, loading: 'lazy', style: { position:'absolute', inset:0, width:'100%', height:'100%', objectFit: 'contain', objectPosition: s.pos || 'center', padding: s.fit === 'contain' ? '4%' : 0, background: s.fit === 'contain' ? '#f6f2ea' : '#0e2748', opacity: i === sIdx ? 1 : 0, transform: i === sIdx ? 'scale(1)' : 'scale(1.04)', transition:'opacity .7s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1)' } }) })),
       sceneCaption: vAct.scenes[sIdx].cap,
       sceneThumbs: vAct.scenes.map((s, i) => ({ img: s.img, pos: s.pos || 'center', caption: s.cap, select: () => this.setState({ scene: i }),
         style: 'position:relative; aspect-ratio:1; overflow:hidden; padding:0; cursor:pointer; background:#f6f2ea; border:2px solid ' + (i === sIdx ? '#bd9a63' : '#e6e0d2') + '; opacity:' + (i === sIdx ? '1' : '.75') + '; transition:opacity .3s, border-color .3s;' })),
