@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /thanks-account.html
+
+Sitemap: https://printmyhoreca.com/sitemap.xml

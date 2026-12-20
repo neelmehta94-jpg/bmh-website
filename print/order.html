@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start an Order — Print My Horeca</title>
+<meta name="description" content="Order custom-printed sachets, cutlery kits, wet wipes, compostable straws, branded water and butter paper. Upload your logo, get a proof and quote within 48 hours.">
+<link rel="canonical" href="https://printmyhoreca.com/order.html">
+<link rel="icon" type="image/png" href="/bmh-mark-navy.png">
+<meta name="theme-color" content="#091d38">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2YSL322YC9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2YSL322YC9');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pmh.css?v=2">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="index.html" aria-label="Print My Horeca home"><img src="/bmh-mark-cream.png" alt="" width="40" height="40"><span>Print My Horeca</span></a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="index.html#range">Range</a>
+      <a class="hide-sm" href="index.html#answers">Answers</a>
+      <a class="btn btn-line" href="account.html">My account</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Express order desk</p>
+    <h1>Start an order</h1>
+    <p class="lead" style="max-width:680px">Three short steps, no payment needed today. We reply with your proof and quote within 48 hours, on WhatsApp and email.</p>
+  </div>
+
+  <form class="order" name="print-order" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+    <input type="hidden" name="form-name" value="print-order">
+    <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="form">
+      <fieldset>
+        <legend>1. Choose your product <span class="req">*</span></legend>
+        <div class="pick">
+          <label><input type="radio" name="product" value="Sugar & seasoning sachets" data-moq="2000" data-key="sachets" required><img src="/sachet-sugar.webp" alt="" width="200" height="200">Sachets<small>From ₹2/pc · MOQ 2,000</small></label>
+          <label><input type="radio" name="product" value="Cutlery kits" data-moq="2000" data-key="cutlery"><img src="/prod-cutlery.webp" alt="" width="200" height="200" loading="lazy">Cutlery kits<small>From ₹5/pc · MOQ 2,000</small></label>
+          <label><input type="radio" name="product" value="Wet wipes" data-moq="5000" data-key="wipes"><img src="/wetwipes-pack.webp" alt="" width="200" height="200" loading="lazy">Wet wipes<small>From ₹5/pc · MOQ 5,000</small></label>
+          <label><input type="radio" name="product" value="Straws" data-moq="5000" data-key="straws"><img src="/prod-straws.webp" alt="" width="200" height="200" loading="lazy">Straws<small>Price on request · MOQ 5,000</small></label>
+          <label><input type="radio" name="product" value="Branded water" data-moq="2000" data-key="water"><img src="/prod-water.webp" alt="" width="200" height="200" loading="lazy">Branded water<small>From ₹5/pc · MOQ 2,000</small></label>
+          <label><input type="radio" name="product" value="Butter paper" data-moq="2000" data-key="butter"><img src="/prod-butter-paper.webp" alt="" width="200" height="200" loading="lazy">Butter paper<small>From ₹2/pc · MOQ 2,000</small></label>
+        </div>
+        <p class="hint" style="margin-top:10px">Want more than one product? Pick your main one here and list the rest in the notes below.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Print colour and quantity <span class="req">*</span></legend>
+        <div class="cols">
+          <label><input type="radio" name="colour" value="Midnight navy" required checked><i style="background:#0e2748"></i>Midnight navy</label>
+          <label><input type="radio" name="colour" value="Antique gold"><i style="background:#bd9a63"></i>Antique gold</label>
+          <label><input type="radio" name="colour" value="Ivory"><i style="background:#faf9f5"></i>Ivory</label>
+          <label><input type="radio" name="colour" value="Forest"><i style="background:#22361f"></i>Forest</label>
+          <label><input type="radio" name="colour" value="Terracotta"><i style="background:#b5583a"></i>Terracotta</label>
+          <label><input type="radio" name="colour" value="Charcoal"><i style="background:#2c3744"></i>Charcoal</label>
+          <label><input type="radio" name="colour" value="Blush"><i style="background:#e8c4be"></i>Blush</label>
+          <label><input type="radio" name="colour" value="My own brand colour"><i style="background:conic-gradient(#b5583a,#bd9a63,#22361f,#0e2748,#e8c4be,#b5583a)"></i>My brand colour</label>
+        </div>
+        <div class="row2" style="margin-top:18px">
+          <div class="field"><label class="l" for="f-qty">Quantity (pieces) <span class="req">*</span></label><input id="f-qty" type="number" name="quantity" min="2000" step="500" value="2000" required inputmode="numeric"></div>
+          <div class="field"><label class="l" for="f-logo">Your logo</label><input id="f-logo" type="file" name="logo" accept=".png,.jpg,.jpeg,.svg,.pdf,.ai"><span class="hint">PDF, AI, SVG or PNG, up to 8 MB. A phone photo works too.</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Your details</legend>
+        <div class="row2">
+          <div class="field"><label class="l" for="f-name">Your name <span class="req">*</span></label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
+          <div class="field"><label class="l" for="f-business">Café, restaurant or hotel <span class="req">*</span></label><input id="f-business" type="text" name="business" autocomplete="organization" required></div>
+          <div class="field"><label class="l" for="f-phone">WhatsApp number <span class="req">*</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91" required></div>
+          <div class="field"><label class="l" for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email"></div>
+          <div class="field"><label class="l" for="f-city">Delivery city <span class="req">*</span></label><input id="f-city" type="text" name="city" autocomplete="address-level2" required></div>
+          <div class="field"><label class="l" for="f-gst">GSTIN (optional)</label><input id="f-gst" type="text" name="gstin" maxlength="15"></div>
+        </div>
+        <div class="field"><label class="l" for="f-notes">Notes</label><textarea id="f-notes" name="notes" placeholder="Other products, required-by date, exact Pantone, questions"></textarea></div>
+      </fieldset>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <h2>Your order</h2>
+      <dl>
+        <div class="ln"><dt>Product</dt><dd id="s-prod">Choose a product</dd></div>
+        <div class="ln"><dt>Colour</dt><dd id="s-col">Midnight navy</dd></div>
+        <div class="ln"><dt>Quantity</dt><dd id="s-qty">2,000 pcs</dd></div>
+      </dl>
+      <p class="note" id="s-note"></p>
+      <p>Your exact quote, with GST and freight, comes with your proof. Larger runs cost less per piece.</p>
+      <p>Dispatch 8 to 10 working days after you approve the proof. Delivery 10 to 15 days anywhere in India.</p>
+      <button class="btn btn-gold" type="submit">Send for proof and quote</button>
+      <p style="font-size:13px">Prefer WhatsApp? <a href="https://wa.me/918980009697?text=Hi%2C%20I%27d%20like%20to%20order%20from%20Print%20My%20Horeca" style="color:#cdab78">Message +91 89800 09697</a></p>
+    </aside>
+  </form>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <small style="margin-top:0;border-top:0;padding-top:0">© 2026 Brand My Horeca Solutions · GSTIN 24CHEPM5970J1Z1 · <a href="https://wa.me/918980009697">WhatsApp +91 89800 09697</a> · <a href="mailto:info@brandmyhoreca.com">info@brandmyhoreca.com</a></small>
+  </div>
+</footer>
+<script>
+(function(){
+  var f=document.querySelector('form.order'),qty=document.getElementById('f-qty');
+  var sp=document.getElementById('s-prod'),sc=document.getElementById('s-col'),sq=document.getElementById('s-qty'),sn=document.getElementById('s-note');
+  function fmt(n){return Number(n||0).toLocaleString('en-IN');}
+  function upd(){
+    var p=f.querySelector('input[name=product]:checked'),c=f.querySelector('input[name=colour]:checked');
+    var moq=p?Number(p.dataset.moq):2000,q=Number(qty.value)||0;
+    qty.min=moq;
+    sp.textContent=p?p.value:'Choose a product';
+    sc.textContent=c?c.value:'';
+    sq.textContent=fmt(q)+' pcs';
+    sn.textContent=q<moq?'Minimum for this product is '+fmt(moq)+' pcs.':(q===moq?'At the minimum quantity: a small premium per piece applies.':'');
+  }
+  var key=new URLSearchParams(location.search).get('p');
+  if(key){var r=f.querySelector('input[data-key="'+key+'"]');if(r){r.checked=true;var m=Number(r.dataset.moq);if((Number(qty.value)||0)<m)qty.value=m;}}
+  f.addEventListener('change',function(e){
+    if(e.target.name==='product'){var m=Number(e.target.dataset.moq);if((Number(qty.value)||0)<m)qty.value=m;}
+    upd();
+  });
+  qty.addEventListener('input',upd);
+  f.addEventListener('submit',function(){
+    try{sessionStorage.setItem('pmh-order',JSON.stringify({p:sp.textContent,c:sc.textContent,q:sq.textContent,b:f.business.value,city:f.city.value}));}catch(e){}
+    if(window.gtag)gtag('event','generate_lead',{form:'print-order'});
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
