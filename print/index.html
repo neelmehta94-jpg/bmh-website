@@ -18,8 +18,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2YSL322YC9');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pmh.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pmh.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://printmyhoreca.com/#org","name":"Print My Horeca","alternateName":"Brand My Horeca Solutions","url":"https://printmyhoreca.com/","logo":"https://printmyhoreca.com/bmh-mark-navy.png","telephone":"+91-89800-09697","email":"info@brandmyhoreca.com","sameAs":["https://brandmyhoreca.com/","https://www.instagram.com/brandmyhoreca/"],"areaServed":"IN"},
@@ -35,7 +35,7 @@
 <body>
 <header class="hd">
   <div class="wrap hd-in">
-    <a class="brand" href="index.html" aria-label="Print My Horeca home"><img src="/bmh-mark-cream.png" alt="" width="40" height="40"><span>Print My Horeca</span></a>
+    <a class="lockup" href="index.html" aria-label="Print My Horeca home"><img src="/bmh-mark-cream.png" alt="" width="42" height="42"><span class="lw"><b>Print<i>my</i>Horeca</b><small>The press room of Brand My Horeca</small></span></a>
     <nav aria-label="Main">
       <a class="hide-sm" href="#range">Range</a>
       <a class="hide-sm" href="#compostable">Compostable</a>
@@ -48,60 +48,71 @@
 </header>
 
 <main>
-<section class="navy hero">
-  <div class="wrap hero-in">
+<section class="navy press">
+  <div class="wrap press-in">
     <div>
-      <p class="eyebrow">The express print desk of Brand My Horeca</p>
-      <h1>Your name on every sachet, napkin and spoon. <em>Dispatched in 8 to 10 working days.</em></h1>
-      <p class="lead">Order custom-printed essentials for your café, restaurant or hotel in a few minutes. We send a proof, you approve it, and your guests hold your brand within a fortnight, anywhere in India.</p>
+      <p class="mono kicker"><span>Est. Ahmedabad</span><span>Printing for cafés, restaurants &amp; hotels</span></p>
+      <h1>Your name, pressed into every <em>sachet, sleeve and spoon.</em></h1>
+      <p class="lead">An express print desk for the things your guests actually hold. Send your logo tonight, approve a proof within 48 hours, and we dispatch 8 to 10 working days later, to anywhere in India.</p>
       <div class="actions">
         <a class="btn btn-gold" href="order.html">Start an order</a>
         <a class="btn btn-line" href="account.html">Track an order</a>
       </div>
     </div>
-    <div class="mosaic">
-      <img src="/sachet-sugar.webp" alt="Custom printed sugar sachets" width="600" height="600">
-      <img src="/prod-cutlery.webp" alt="Branded cutlery kit" width="600" height="600" loading="lazy">
-      <img src="/wetwipes-pack.webp" alt="Branded wet wipes pack" width="600" height="600" loading="lazy">
-      <img src="/prod-straws.webp" alt="Printed straws" width="600" height="600" loading="lazy">
+    <div class="proof-wrap">
+      <figure class="proof crop" style="margin:0">
+        <img src="/sachet-sugar.webp" alt="Proof of a custom printed sugar sachet" width="600" height="600">
+        <figcaption class="cap mono"><span>Proof 01 · Sugar sachet 5 g</span><span>Navy + gold</span></figcaption>
+      </figure>
+      <svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="Dispatched in 8 to 10 working days">
+        <defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <circle cx="100" cy="100" r="97" fill="#0e2748" stroke="currentColor" stroke-width="2"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text font-family="DM Mono, monospace" font-size="13" fill="currentColor"><textPath href="#ring" textLength="470" lengthAdjust="spacing">DISPATCH IN WORKING DAYS · PRINT MY HORECA · </textPath></text>
+        <text x="100" y="106" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="42" font-weight="600" fill="currentColor">8–10</text>
+        <text x="100" y="128" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" letter-spacing="3" fill="currentColor">DAYS</text>
+      </svg>
     </div>
   </div>
 </section>
 
-<section class="deep" aria-label="Our promise">
-  <div class="wrap promise">
-    <div><b>2,000 pcs</b><span>Minimum order for most products, among the lowest in the industry</span></div>
-    <div><b>8–10 days</b><span>Working days from logo approval to dispatch</span></div>
-    <div><b>10–15 days</b><span>To your door, anywhere in India</span></div>
-    <div><b>7 colours</b><span>Signature print colours, matched to your brand</span></div>
+<section class="deep" aria-label="Order terms">
+  <div class="wrap ticket">
+    <div><span class="mono">Minimum</span><b>2,000 pcs</b><p>Most products. Wipes and straws 5,000.</p></div>
+    <div><span class="mono">Proof</span><b>48 hours</b><p>A digital proof and quote, before you pay a rupee.</p></div>
+    <div><span class="mono">Dispatch</span><b>8–10 days</b><p>Working days from proof approval.</p></div>
+    <div><span class="mono">Delivery</span><b>10–15 days</b><p>Anywhere in India, tracked.</p></div>
+    <div><span class="mono">Inks</span><b>7 colours</b><p>Or your exact brand shade.</p></div>
   </div>
 </section>
+
+<div class="tape" aria-hidden="true"><p>Sugar sachets · Cutlery kits · Wet wipes · Straws · Branded water · Butter paper · Sugar sachets · Cutlery kits · Wet wipes · Straws · Branded water · Butter paper · Sugar sachets · Cutlery kits</p></div>
 
 <section class="sec" id="range">
   <div class="wrap">
+    <p class="mono label-row">No. 01 — The Signature range</p>
     <div class="sec-head">
-      <p class="eyebrow">The Signature range</p>
       <h2>Six essentials your guests touch first</h2>
-      <p class="lead">Starting prices are per piece at the minimum order, before GST and freight. Every order is quoted for your volume, artwork and colours, and you see the full quote with your proof before you commit.</p>
+      <p class="lead">Starting prices are per piece at the minimum order, before GST and freight. Your exact quote comes with your proof.</p>
     </div>
-    <div class="grid-prod">
-      <article class="card"><img src="/sachet-sugar.webp" alt="Printed sugar sachets" width="600" height="450" loading="lazy"><div class="card-b"><h3>Sugar &amp; seasoning sachets</h3><p>White, brown, demerara, salt, pepper, chilli flakes, oregano and more, in your print.</p><div class="meta"><span>Starts at <b>₹2</b>/pc · MOQ 2,000</span><a href="order.html?p=sachets">Order</a></div></div></article>
-      <article class="card"><img src="/prod-cutlery.webp" alt="Branded cutlery kits" width="600" height="450" loading="lazy"><div class="card-b"><h3>Cutlery kits</h3><p>Spoon, fork, knife and tissue in a printed sleeve, built for delivery and takeaway.</p><div class="meta"><span>Starts at <b>₹5</b>/pc · MOQ 2,000</span><a href="order.html?p=cutlery">Order</a></div></div></article>
-      <article class="card"><img src="/wetwipes-pack.webp" alt="Branded wet wipes" width="600" height="450" loading="lazy"><div class="card-b"><h3>Wet wipes</h3><p>Single-use refreshing wipes in your brand colours, for tables, trays and rooms.</p><div class="meta"><span>Starts at <b>₹5</b>/pc · MOQ 5,000</span><a href="order.html?p=wipes">Order</a></div></div></article>
-      <article class="card"><img src="/prod-straws.webp" alt="Printed straws" width="600" height="450" loading="lazy"><div class="card-b"><h3>Straws</h3><p>Individually wrapped straws with your name on the paper sleeve.</p><div class="meta"><span>Price on request · MOQ 5,000</span><a href="order.html?p=straws">Order</a></div></div></article>
-      <article class="card"><img src="/prod-water.webp" alt="Branded bottled water" width="600" height="450" loading="lazy"><div class="card-b"><h3>Branded water</h3><p>Bottled water with your own label, for tables, rooms and events.</p><div class="meta"><span>Starts at <b>₹5</b>/pc · MOQ 2,000</span><a href="order.html?p=water">Order</a></div></div></article>
-      <article class="card"><img src="/prod-butter-paper.webp" alt="Printed butter paper" width="600" height="450" loading="lazy"><div class="card-b"><h3>Butter paper</h3><p>Food-grade wrapping paper printed with your logo, for burgers, wraps and bakes.</p><div class="meta"><span>Starts at <b>₹2</b>/pc · MOQ 2,000</span><a href="order.html?p=butter">Order</a></div></div></article>
+    <div class="specimens">
+      <article class="spec crop"><div class="top mono"><span>No. 01</span><span>MOQ 2,000</span></div><img src="/sachet-sugar.webp" alt="Sugar &amp; seasoning sachets" width="600" height="450" loading="lazy"><h3>Sugar &amp; seasoning sachets</h3><p>White, brown, demerara, salt, pepper, chilli flakes, oregano and more.</p><div class="price"><span>From ₹2<small>/ pc at MOQ</small></span><a href="order.html?p=sachets">Order</a></div></article>
+      <article class="spec crop"><div class="top mono"><span>No. 02</span><span>MOQ 2,000</span></div><img src="/prod-cutlery.webp" alt="Cutlery kits" width="600" height="450" loading="lazy"><h3>Cutlery kits</h3><p>Spoon, fork, knife and tissue in a printed sleeve for delivery and takeaway.</p><div class="price"><span>From ₹5<small>/ pc at MOQ</small></span><a href="order.html?p=cutlery">Order</a></div></article>
+      <article class="spec crop"><div class="top mono"><span>No. 03</span><span>MOQ 5,000</span></div><img src="/wetwipes-pack.webp" alt="Wet wipes" width="600" height="450" loading="lazy"><h3>Wet wipes</h3><p>Refreshing single-use wipes in your colours, for tables, trays and rooms.</p><div class="price"><span>From ₹5<small>/ pc at MOQ</small></span><a href="order.html?p=wipes">Order</a></div></article>
+      <article class="spec crop"><div class="top mono"><span>No. 04</span><span>MOQ 5,000</span></div><img src="/prod-straws.webp" alt="Straws" width="600" height="450" loading="lazy"><h3>Straws</h3><p>Individually wrapped, with your name on the paper sleeve.</p><div class="price"><span>On request<small>&nbsp;</small></span><a href="order.html?p=straws">Order</a></div></article>
+      <article class="spec crop"><div class="top mono"><span>No. 05</span><span>MOQ 2,000</span></div><img src="/prod-water.webp" alt="Branded water" width="600" height="450" loading="lazy"><h3>Branded water</h3><p>Bottled water under your own label, for tables, rooms and events.</p><div class="price"><span>From ₹5<small>/ pc at MOQ</small></span><a href="order.html?p=water">Order</a></div></article>
+      <article class="spec crop"><div class="top mono"><span>No. 06</span><span>MOQ 2,000</span></div><img src="/prod-butter-paper.webp" alt="Butter paper" width="600" height="450" loading="lazy"><h3>Butter paper</h3><p>Food-grade wrap printed with your logo, for burgers, wraps and bakes.</p><div class="price"><span>From ₹2<small>/ pc at MOQ</small></span><a href="order.html?p=butter">Order</a></div></article>
     </div>
-    <div class="swatches" aria-label="Signature print colours">
-      <strong style="font-weight:500;font-size:16px;margin-right:8px">Signature print colours</strong>
-      <span class="sw"><i style="background:#0e2748"></i>Midnight navy</span>
-      <span class="sw"><i style="background:#bd9a63"></i>Antique gold</span>
-      <span class="sw"><i style="background:#faf9f5"></i>Ivory</span>
-      <span class="sw"><i style="background:#22361f"></i>Forest</span>
-      <span class="sw"><i style="background:#b5583a"></i>Terracotta</span>
-      <span class="sw"><i style="background:#2c3744"></i>Charcoal</span>
-      <span class="sw"><i style="background:#e8c4be"></i>Blush</span>
-      <span class="hint" style="flex-basis:100%">Need an exact brand shade? Tell us your Pantone or hex code when you order.</span>
+    <p class="mono label-row" style="margin-top:72px">No. 02 — The ink room</p>
+    <div class="sec-head" style="margin-bottom:8px"><h2>Seven Signature inks</h2><p class="lead">Chosen to sit well on kraft, white and foil. Need your exact brand shade? Give us the Pantone or hex code when you order.</p></div>
+    <div class="inks">
+      <div class="chip"><i style="background:#0e2748"></i><b>PMH 01</b><span>Midnight navy</span></div>
+      <div class="chip"><i style="background:#bd9a63"></i><b>PMH 02</b><span>Antique gold</span></div>
+      <div class="chip"><i style="background:#faf9f5"></i><b>PMH 03</b><span>Ivory</span></div>
+      <div class="chip"><i style="background:#22361f"></i><b>PMH 04</b><span>Forest</span></div>
+      <div class="chip"><i style="background:#b5583a"></i><b>PMH 05</b><span>Terracotta</span></div>
+      <div class="chip"><i style="background:#2c3744"></i><b>PMH 06</b><span>Charcoal</span></div>
+      <div class="chip"><i style="background:#e8c4be"></i><b>PMH 07</b><span>Blush</span></div>
     </div>
   </div>
 </section>
@@ -109,7 +120,7 @@
 <section class="sec green" id="compostable">
   <div class="wrap split">
     <div style="display:flex;flex-direction:column;gap:18px">
-      <p class="eyebrow">The Compostable line · coming soon</p>
+      <p class="mono label-row" style="margin-bottom:0">No. 03 — The Compostable line · coming soon</p>
       <h2 style="font-size:clamp(34px,4vw,50px);color:#22361f">Premium that returns to the earth</h2>
       <p class="lead" style="color:#2c3744">The same Signature printing on plant-based materials, for kitchens that want their packaging to say what they stand for. The line opens soon. Leave your number and you will be first to see it.</p>
       <div class="actions"><a class="btn" style="background:#22361f;color:#f3efe6" href="https://wa.me/918980009697?text=Hi%2C%20please%20tell%20me%20when%20the%20Print%20My%20Horeca%20compostable%20line%20launches">Notify me on WhatsApp</a></div>
@@ -123,7 +134,7 @@
 
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">How it works</p><h2>From your logo to your counter</h2></div>
+    <p class="mono label-row">No. 04 — How a job moves</p><div class="sec-head"><h2>From your logo to your counter</h2></div>
     <div class="steps">
       <div class="step"><b>01</b><h3>Order in minutes</h3><p>Choose products, colour and quantity, and upload your logo. No payment needed to start.</p></div>
       <div class="step"><b>02</b><h3>Approve your proof</h3><p>We send a digital proof and your quote within 48 hours. Nothing prints until you approve.</p></div>
@@ -136,7 +147,7 @@
 <section class="sec navy">
   <div class="wrap split">
     <div style="display:flex;flex-direction:column;gap:18px">
-      <p class="eyebrow">Your account</p>
+      <p class="mono label-row" style="margin-bottom:0">No. 05 — Your account</p>
       <h2 style="font-size:clamp(34px,4vw,48px)">Every order, every piece, in one place</h2>
       <p class="lead">Our regular clients get a private account: every order you have placed, total pieces ordered this year, where each order is right now, and reorder in one tap.</p>
       <div class="actions"><a class="btn btn-gold" href="account.html">Go to my account</a></div>
@@ -152,7 +163,7 @@
 
 <section class="sec" id="answers">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Answers</p><h2>Everything buyers ask us</h2></div>
+    <p class="mono label-row">No. 06 — Answers</p><div class="sec-head"><h2>Everything buyers ask us</h2></div>
     <div class="faq">
       <details open><summary>What is the minimum order?</summary><p>2,000 pieces for sugar and seasoning sachets, cutlery kits, branded water and butter paper. 5,000 pieces for wet wipes and straws. That is among the lowest in the industry.</p></details>
       <details><summary>How fast will my order arrive?</summary><p>8 to 10 working days from logo approval to dispatch, then 10 to 15 days to anywhere in India. We share courier tracking the day it ships.</p></details>
