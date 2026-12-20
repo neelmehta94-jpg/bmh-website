@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pmh.css?v=7">
+<link rel="stylesheet" href="pmh.css?v=8">
 </head>
 <body>
 <header class="hd">
@@ -30,9 +30,47 @@
   <div class="page-head">
     <p class="eyebrow">My account</p>
     <h1>Your orders, live</h1>
-    <p class="lead" style="max-width:700px">Client accounts show every order you have placed, total pieces ordered this year, the live stage of each order and one-tap reorder. We are opening them to our regular clients first.</p>
+    <p class="lead" style="max-width:700px">Client accounts show every order you have placed, total pieces ordered this year, the live stage of each order and one-tap reorder. Here is a preview of what yours will look like. We are opening accounts to our regular clients first.</p>
   </div>
-  <div class="split" style="margin-top:40px;align-items:start">
+  <section class="demo crop" aria-label="Sample client account">
+    <div class="demo-bar"><span class="mono">Preview · sample client account</span><span class="demo-tag mono">Example data</span></div>
+    <div class="demo-head">
+      <div><span class="mono">Signed in as</span><h2 class="h2s" style="margin:4px 0 0">Your Café, Hyderabad</h2></div>
+      <a class="btn btn-gold" href="order.html">Reorder</a>
+    </div>
+    <div class="demo-stats">
+      <div class="dark"><span class="mono">Pieces ordered in 2026</span><b>38,000</b></div>
+      <div><span class="mono">Orders this year</span><b>9</b></div>
+      <div><span class="mono">On press now</span><b>2</b></div>
+      <div><span class="mono">Proof waiting for you</span><b>1</b></div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-table">
+        <table>
+          <thead><tr><th>Job</th><th>Product</th><th>Qty</th><th>Stage</th><th>Expected</th></tr></thead>
+          <tbody>
+            <tr><td>PMH-1047</td><td>Wet wipes</td><td>5,000</td><td><span class="pill p-proof">Proof to approve</span></td><td>Approve to start</td></tr>
+            <tr><td>PMH-1042</td><td>Sugar sachets</td><td>6,000</td><td><span class="pill p-press">On press</span></td><td>Dispatch 24 Dec</td></tr>
+            <tr><td>PMH-1039</td><td>Cutlery kits</td><td>4,000</td><td><span class="pill p-ship">Dispatched</span></td><td>Arrives 28 Dec</td></tr>
+            <tr><td>PMH-1031</td><td>Compostable straws</td><td>5,000</td><td><span class="pill p-done">Delivered</span></td><td>2 Dec · COA attached</td></tr>
+            <tr><td>PMH-1024</td><td>Sugar sachets</td><td>6,000</td><td><span class="pill p-done">Delivered</span></td><td>14 Nov</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="demo-live">
+        <span class="mono">Job PMH-1042 · live</span>
+        <ol>
+          <li class="on">Order received</li>
+          <li class="on">Proof approved</li>
+          <li class="on now">On press</li>
+          <li>Quality check</li>
+          <li>Dispatched</li>
+          <li>Delivered</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <div class="split" style="margin-top:48px;align-items:start">
     <form class="form" id="track">
       <h2 style="font-size:30px;margin-bottom:8px">Track an order now</h2>
       <p class="hint" style="margin-bottom:20px">Enter your order number or business name and we will reply on WhatsApp with its stage and courier tracking.</p>
