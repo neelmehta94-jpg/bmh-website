@@ -102,6 +102,48 @@
 # ---------------------------------------------------------------------------
 
 # www -> root domain (one canonical address for Google)
+# ---------------------------------------------------------------------------
+# printmyhoreca.com: the express print desk, served from /print/ on this site.
+# The domain is a domain alias of this Netlify site. "/" and the SEO files are
+# forced; everything else falls through to /print/ only when no root file of the
+# same name exists, so shared images like /prod-sugar.webp keep working.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "https://www.printmyhoreca.com/*"
+  to = "https://printmyhoreca.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://printmyhoreca.com/"
+  to = "/print/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://printmyhoreca.com/robots.txt"
+  to = "/print/robots.txt"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://printmyhoreca.com/sitemap.xml"
+  to = "/print/sitemap.xml"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://printmyhoreca.com/*"
+  to = "/print/:splat"
+  status = 200
+
+# The print desk lives on its own domain; send old /print/ links there.
+[[redirects]]
+  from = "https://brandmyhoreca.com/print/*"
+  to = "https://printmyhoreca.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://www.brandmyhoreca.com/*"
   to = "https://brandmyhoreca.com/:splat"
